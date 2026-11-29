@@ -4,6 +4,7 @@ from kit import ic, stars, grade, slug
 from entries import entry
 from feat_list import *
 from feat_evals import F, CLASS_ROLES, SKILL_ROLES, DED_ROLES
+from arch_evals import ARCH_ROLES, MULTI, OTHER, COMBINE
 
 
 KIND = {'C':('fist','Class feat'),'S':('cap','Skill feat'),'G':('star','General feat'),'A':('ancestry','Ancestry feat'),'I':('upgrade','Skill increase'),'B':('crown','Attribute boosts'),'X':('swirl','Class feature'),'H':('heritage','Heritage'),'K':('background','Background')}
@@ -81,9 +82,11 @@ def build():
     feats_class = '\n'.join(fcard(n, CLASS_ROLES) for n in CLASS)
     feats_skill = '\n'.join(fcard(n, SKILL_ROLES) for n in SKILLGEN)
     feats_anc = '\n'.join(fcard(n, CLASS_ROLES if False else SKILL_ROLES) for n in ANCESTRY)
-    feats_ded = '\n'.join(fcard(n, DED_ROLES) for n in DEDICATIONS)
+    feats_multi = '\n'.join(fcard(n, ARCH_ROLES) for n in MULTI)
+    feats_other = '\n'.join(fcard(n, ARCH_ROLES) for n in OTHER)
+    combine = '<div class="panel"><ul>' + ''.join(f'<li>{H.escape(t)}</li>' for t in COMBINE) + '</ul></div>'
     feats_feat = '\n'.join(feature_card(n, k, NOTES.get(n,'')) for n,k in FEATURES)
-    nav = ''.join(f'<a href="#" data-to="{i}">{t}</a>' for i,t in [('f-plan','Level plan'),('f-decide','Decisions'),('f-features','Class features'),('f-class','Class feats'),('f-skill','Skill and general'),('f-anc','Ancestry'),('f-ded','Level 9 dedication'),('f-attr','Attributes')])
+    nav = ''.join(f'<a href="#" data-to="{i}">{t}</a>' for i,t in [('f-plan','Level plan'),('f-decide','Decisions'),('f-features','Class features'),('f-class','Class feats'),('f-skill','Skill and general'),('f-anc','Ancestry'),('f-ded','Archetypes'),('f-attr','Attributes')])
     decide = f'''<div class="grid3">
 <div class="panel"><h3>{ic('occult','t-occult')}Level 9</h3><p><a href="#" data-to="ft-witch-dedication">Witch</a> for occult casting and a familiar. <a href="#" data-to="ft-psychic-dedication">Psychic</a> if a combat psi cantrip matters more. Either lets Cyrus cast Synesthesia from the stave.</p></div></div>'''
     attr = '''<div class="tw"><table class="tbl stack"><thead><tr><th>Level</th><th>Boosts</th><th>Why</th></tr></thead><tbody>
@@ -104,7 +107,10 @@ def build():
 <h2 id="f-class">Class feats</h2>{feats_class}
 <h2 id="f-skill">Skill and general feats</h2>{feats_skill}
 <h2 id="f-anc">Ancestry feats</h2>{feats_anc}
-<h2 id="f-ded">Level 9 dedication</h2><p class="muted">Multitalented grants one of these at 9. His allies include divine and primal casters but no occult caster.</p>{feats_ded}
+<h2 id="f-ded">Archetypes</h2><p class="muted">Multitalented grants one multiclass dedication at 9, taken without its attribute prerequisite. Any other archetype feat takes the place of a class feat, or comes from the free archetype variant. His allies include divine and primal casters but no occult caster.</p>
+<h3 class="ah">How archetypes combine</h3>{combine}
+<h3 class="ah">Multiclass dedications</h3>{feats_multi}
+<h3 class="ah">Other archetypes</h3>{feats_other}
 <h2 id="f-attr">Attributes</h2>{attr}
 </div>'''
     open('/home/claude/site/pages/feats.html','w').write(page)
