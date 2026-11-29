@@ -468,3 +468,185 @@ _CEV = {
 assert set(_CEV) <= set(C), set(_CEV) - set(C)
 for _k, _v in _CEV.items():
     C[_k]['ev'] = _v
+
+
+# ───────── Consumables added from the survey of items used before a fight, talismans and Potion Patch targets ─────────
+def _cn(n, r, g, cat, ev):
+    C[n] = dict(r=r, g=g, cat=cat, ev=' '.join(ev.split()))
+
+
+_cn('Life-Boosting Oil', '040400', 'A', 'Healing and defence', """
+Life-Boosting Oil is among the best healing Cyrus can buy, because it is applied hours beforehand and costs nothing
+during the fight. The oil lasts 8 hours and gives fast healing for four rounds, beginning the first time he takes
+damage. The lesser version restores 3 Hit Points a round for 12 gp, the moderate 6 at level 7 and the greater 10 at
+level 11. Twelve Hit Points is close to a lesser healing potion, without the action or the free hand that a potion
+needs. It takes effect at the first damage of the day, which may come in a minor fight.""")
+
+_cn('Moon Blossom Tea', '040300', 'A', 'Healing and defence', """
+Moon Blossom Tea is the strongest defence against Reflex effects that Cyrus can prepare in advance. For an hour it
+gives a +2 item bonus to all initiative rolls and a reaction that turns a failed Reflex save into a success, at the
+cost of an hour of its remaining duration. Brewed with the 10-minute tea ceremony it lasts four hours, which allows
+the reaction several times in a day. Tea is a kind of potion, though it gains nothing from a Potion Patch because it
+is drunk beforehand. At 150 gp it is costly at level 9, and its initiative bonus does not add to another item
+bonus.""")
+
+_cn('Therapeutic Snap Peas', '050003', 'A', 'Healing and defence', """
+Therapeutic Snap Peas heal a whole group at once, which no potion does. For two actions, up to five creatures within
+30 feet each regain 4d8+10 Hit Points and gain a +2 item bonus to saves against poison and disease for a minute. At
+85 gp that is far more healing for the gold than potions give, and it is available to a character with no healing
+magic of his own. It needs a hand and two actions, so it fits the turn after a damaging area attack more than the
+middle of an exchange.""")
+
+_cn('Ablative Armor Plating', '040300', 'B', 'Healing and defence', """
+Ablative Armor Plating gives Cyrus temporary Hit Points before a fight for very little gold. It takes 10 minutes to
+attach over his armour and is lost when the temporary Hit Points are. The moderate version gives 10 for 10 minutes at
+12 gp, so it has to be fitted shortly before a fight he knows is coming, while the greater gives 20 for an hour at
+level 7 and 70 gp, which is long enough to wear into a building. Temporary Hit Points from different sources do not
+add together, so it is wasted alongside another source of them, and the plating adds 1 Bulk.""")
+
+_cn('Filling Porridge', '030000', 'B', 'Healing and defence', """
+Filling Porridge is the cheapest way to raise Cyrus's Reflex save for a fight. For 6 gp the lesser version restores
+1d10 Hit Points and gives a +1 status bonus to Reflex saves for 10 minutes. Eating it also requires a DC 16 Will
+save, and on a failure he takes a −1 penalty to saves against fey spells and effects for a day, which matters only
+where fey are expected. The moderate version at level 10 raises the bonus to +2 for 160 gp. It takes an action and a
+hand, so it is eaten before the fight.""")
+
+_cn("Bravo's Brew", '020000', 'B', 'Healing and defence', """
+Bravo's Brew gives a +1 item bonus to Will saves for an hour, or +2 against fear, for 7 gp. Effects that target Will
+tend to cost actions or control of the character where others cost Hit Points, so an hour of protection suits any
+place where enemy spellcasters are likely. It is an elixir and must be drunk beforehand.""")
+
+_cn('Peace in Dreams Tea', '020000', 'B', 'Healing and defence', """
+Peace in Dreams Tea gives a +1 item bonus to saves against mental effects for an hour, or for eight hours when brewed
+with the 10-minute tea ceremony. Eight hours covers a full day of exploring for 50 gp, which no elixir with the same
+bonus matches. It does not add to Bravo's Brew, since both are item bonuses.""")
+
+_cn('Energy Ointment', '030002', 'B', 'Healing and defence', """
+Energy Ointment protects a whole group against one kind of energy for the price of a single potion. One dose of the
+lesser version gives resistance 5 to acid, cold, electricity or fire to as many as five creatures for 10 minutes, and
+costs 11 gp. It takes 10 minutes to apply, so it needs warning of what is coming, and it wears off quickly
+afterwards. The moderate version at level 11 gives resistance 10 for an hour.""")
+
+_cn('Panaceatic Salve', '040000', 'B', 'Healing and defence', """
+Panaceatic Salve gives 4d8+10 temporary Hit Points for 10 minutes, about 28 on average, for one action and both
+hands. That is more than any other single item gives before a fight at its level, and if any remain when it ends he
+may attempt a new save against a disease or poison. Ten minutes is short enough that it must be applied when the
+fight is close, and temporary Hit Points from other sources do not add to it.""")
+
+_cn('Crimson Godsblood Serum', '330000', 'B', 'Healing and defence', """
+Crimson Godsblood Serum is well suited to a Potion Patch in a fight Cyrus expects to be dangerous. For a minute the
+lesser version adds a +2 status bonus to his physical damage rolls, and the first time he would fall to 0 Hit Points
+he stays conscious and regains 2d8+5. The price of staying up is one round of confusion and a wounded condition one
+higher, so it is a last protection and not a way to keep fighting safely. At level 6 it costs 50 gp, and the moderate
+version at level 12 gives +3 and 3d8+10.""")
+
+_cn('Fu Water', '020020', 'B', 'Healing and defence', """
+Fu Water removes the conditions that take Cyrus out of a fight without harming him, and it is a potion, so it fits a
+Potion Patch. Drinking it attempts to counteract one effect that makes him confused, fascinated, frightened or
+stupefied, at 3rd rank with a +9 modifier, and leaves him sickened 1. From a patch that is one action with both hands
+still on Aspera, where an elixir with a similar effect would cost three. At 21 gp it is worth loading on a day when
+enemy spellcasters are expected. It can also be thrown as holy water.""")
+
+_cn('Bottled Catharsis', '020020', 'B', 'Healing and defence', """
+Bottled Catharsis attempts to counteract every effect on Cyrus that has the emotion trait or makes him stupefied.
+Stupefied is the condition that most threatens a magus, because it lowers his spell DC and can cause any spell he
+casts to fail, and fear and other emotion effects are common. The lesser version counteracts at 2nd rank for 15 gp
+and the moderate at 4th rank for 75 gp at level 8. It is an elixir, so it cannot go in a Potion Patch and costs a
+draw, the drink and a regrip in a fight.""")
+
+_cn('Dust of Disappearance', '330100', 'B', 'Healing and defence', """
+Dust of Disappearance casts a 4th-rank Invisibility on Cyrus or a creature within reach for one action, lasting a
+minute. This is the version of Invisibility that does not end when he attacks, so for a whole fight each enemy
+without another way to see him is off-guard to his attacks and must pass a flat check to target him. At 135 gp it
+saves a rank-4 slot and an action compared with casting the spell, and lower-level magic cannot see through it.""")
+
+_cn('Rhino Hide Brooch', '030000', 'B', 'Healing and defence', """
+Rhino Hide Brooch gives Cyrus resistance 5 to physical damage for the rest of an enemy's turn, as a reaction when he
+would take such damage. Against a creature that attacks two or three times in a turn it can prevent 10 or 15 damage
+for 28 gp. It uses his reaction, so from level 6 it is spent in place of a Reactive Strike, and it occupies the
+armour's attachment.""")
+
+_cn('Ferrofluid Urchin', '020000', 'C', 'Healing and defence', """
+Ferrofluid Urchin reduces one physical hit by 3 as a free action, which leaves Cyrus's reaction available. That is
+its advantage over the Rhino Hide Brooch, which prevents more but uses the reaction. The lesser version costs 55 gp
+at level 7 for 3 points of damage, and the moderate at level 11 prevents 6 for 225 gp, so it is expensive for what it
+stops. It can be affixed only to metal armour of medium or heavy weight.""")
+
+_cn("Soldier's Syrup", '000503', 'A', 'Access and hands', """
+Soldier's Syrup gives Cyrus a second potion he can use without a free hand, alongside the one in a Potion Patch. The
+syrup is mixed into a one-action potion of its own level or lower and the mixture is drunk beforehand. At any point
+in the next hour he can release the potion's effect with a single action that needs no hands. The lesser syrup takes
+potions up to level 3 for 12 gp, which covers a lesser healing potion, and the moderate takes potions up to level 6
+for 50 gp. If the hour passes unused he becomes enfeebled 1 for a day, so it is for a fight he is sure of, and only
+one such potion can be held at a time.""")
+
+_cn('Fury Cocktail', '400000', 'B', 'Weapon treatments', """
+Fury Cocktail is the only cheap consumable that raises Cyrus's attack roll, and its drawback falls on his weakest
+save. The lesser version gives a +2 item bonus to melee attack rolls for 10 minutes, which applies to the Strike
+inside a Spellstrike and so to the spell delivered with it. An item bonus does not add to a potency rune, so with a
++1 Aspera the gain is 1, and it disappears once Aspera reaches +2 until the moderate version at level 12. In exchange
+he takes −1 to AC and −2 to Reflex saves for the same 10 minutes. It is a mutagen, so it cannot be combined with
+another, and an elixir, so it cannot go in a Potion Patch. It suits a fight against one well-armoured enemy that does
+not use area attacks.""")
+
+_cn('Chroma Kaleidoscope', '320000', 'B', 'Weapon treatments', """
+Chroma Kaleidoscope adds a strong effect to Cyrus's critical hits for a full hour. While it lasts, a critical Strike
+with Aspera forces a Will save against his spell DC, and the target is dazzled for a round on a success and blinded
+for a round on a failure. A blinded creature must guess at where its enemies are and is off-guard to them, which can
+decide a fight against a single dangerous enemy. Whetstones are applied with one action and a free hand, followed by
+an action to take hold of Aspera again, but an hour's duration means that is done well before the fight. It works
+only on critical hits, so its value follows how often he lands them.""")
+
+_cn('Morph Jewel', '300002', 'B', 'Weapon treatments', """
+Morph Jewel changes the type of damage Aspera deals to bludgeoning, piercing or slashing for a minute, for 12 gp.
+Against a creature that resists slashing or is weak to another type it restores or adds damage on every Strike, and
+it does so without a second weapon. As a whetstone it takes an action to apply and another to grip Aspera again, and
+a minute is too short to apply far ahead, so it is used just before a fight or while he is still out of reach.""")
+
+_cn('Jade Bauble', '400100', 'B', 'Weapon treatments', """
+Jade Bauble makes every enemy within Aspera's reach off-guard to everyone until the start of Cyrus's next turn, for
+one action. With a 10-foot reach that often covers two or three enemies, and the condition helps each of his allies'
+attacks as well as supplying what Laughing Shadow needs. It is a weapon talisman, so it takes the place of Aspera's
+spellheart for as long as it is affixed, and it is spent after one use. At 100 gp it belongs to a fight that has been
+planned for.""")
+
+_cn('Binding Coil', '220000', 'C', 'Weapon treatments', """
+Binding Coil lets Cyrus attempt a Grapple as a free action when a Strike with Aspera deals damage, at any distance
+his reach allows. Used on a Reactive Strike it carries no multiple attack penalty, and a grabbed creature cannot
+move, so it can stop an enemy that is trying to pass him. The Escape DC is a fixed 20, which most enemies of his
+level beat easily, although the attempt still costs them an action. Like any weapon talisman it displaces Aspera's
+spellheart while affixed, which is a high price for one attempt.""")
+
+_cn('Eye of Enlightenment', '000102', 'C', 'Weapon treatments', """
+Eye of Enlightenment grants a Recall Knowledge check as a free action when Cyrus hits with Aspera, with a critical
+failure treated as a failure. It gives him a second source of information in a turn where Magus's Analysis has been
+used or is needed for a different creature. It requires expert proficiency in a skill used to identify creatures, which he has from level 5, and as a weapon
+talisman it displaces Aspera's spellheart while affixed, so it is seldom worth the exchange.""")
+
+_cn('Prey Mutagen', '021000', 'B', 'Movement', """
+Prey Mutagen makes Cyrus much faster for a fight at a cost that matters only against certain creatures. The moderate
+version gives a +20-foot status bonus to Speed for 10 minutes for 12 gp, along with a reaction that adds +2 to AC
+against one Strike and lets him Step afterwards. Dimensional Assault and Running Recharge both move him by a share of
+his Speed, so the bonus carries into them. Animals and beasts gain +2 to attack him and creatures find him more
+easily by scent, and as a mutagen it cannot be combined with Fury Cocktail. The Speed bonus replaces the smaller
+status bonus from Laughing Shadow.""")
+
+_cn('Eagle-Eye Elixir', '000203', 'B', 'Mission supplies', """
+Eagle-Eye Elixir gives a +1 item bonus to Perception for an hour at a cost of 4 gp, and Perception is what Cyrus
+rolls for initiative. Acting earlier lets him enter Arcane Cascade and reach a good square before his enemies move,
+so a small bonus to that one roll is worth more than its size suggests. The bonus rises to +2 for finding traps and
+secret doors. Any worn item that already improves his Perception replaces it, since item bonuses do not add
+together.""")
+
+_cn('Cinnamon Seers', '000013', 'B', 'Mission supplies', """
+Cinnamon Seers gives a +1 item bonus to Recall Knowledge for an hour for 14 gp. Cyrus chooses his spells by what he
+learns about an enemy's saves and weaknesses, and Magus's Analysis makes the check part of his ordinary turn, so the
+bonus is used in most fights. Once in that hour, as a reaction, he can reroll a check that gave him no information,
+after which the sweet is spent and he cannot benefit from another until the next day. It is a lozenge held in the
+mouth, so it needs no hand once taken.""")
+
+_cn("Diplomat's Charcuterie", '000003', 'B', 'Mission supplies', """
+Diplomat's Charcuterie gives a +1 item bonus to Diplomacy checks to Make an Impression and to Perception checks to
+Sense Motive until the next daily preparations, for 9 gp. Cyrus often speaks for his allies with a modest Charisma,
+so a day-long bonus to the first impression is worth having before an audience or negotiation. It takes 10 minutes
+to eat.""")
