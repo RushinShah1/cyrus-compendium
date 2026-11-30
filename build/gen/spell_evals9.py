@@ -317,7 +317,10 @@ w('Sudden Bolt', """Sudden Bolt is the hardest single-target hit available at th
 
 That makes it the right spell against a single tough target, and against slow or heavily armoured enemies with poor Reflex. It is poor value against a group, and agile enemies will often halve it. Acid Grip is useful in more fights, so Sudden Bolt is what Cyrus prepares when a day calls for damage and nothing else.""")
 
-w('Acid Arrow', """Acid Arrow is adequate at the level it is learned and worse in every higher slot, because its damage grows only every second rank while Briny Bolt and Blazing Bolt grow with each rank. The persistent acid is a small addition that seldom lasts. Its damage type is the only thing in its favour, and Acid Grip already supplies acid with a far better effect.""")
+w('Acid Arrow', """Acid Arrow is a single-target attack spell whose damage on a hit nearly matches that of Briny Bolt and Blazing Bolt, with persistent acid added on top. Against an enemy that survives three or four of its own turns, the persistent acid adds roughly half again to the spell's expected damage. It heightens only every second rank, so at ranks 2, 4 and 6 it deals clearly more than either bolt, and at the odd ranks between it is roughly level with them.
+
+Much of that damage arrives at the end of the target's later turns, which makes the spell strongest against a tough enemy that will last several rounds and weakest against one that has to fall this turn. Briny Bolt's blindness is still the more valuable effect in most fights, so Acid Arrow is Cyrus's attack spell for long fights against a single strong enemy. Persistent acid from it and from Acid Grip does not stack, so the two spells compete for the same target rather than adding together.""")
+E['Acid Arrow'] = (E['Acid Arrow'][0], 'BDD', E['Acid Arrow'][2])
 
 w('Disintegrating Puddle', """Disintegrating Puddle is an attack spell whose value depends on where the target is standing. The hit itself is ordinary, but the acid it leaves around the target remains for the whole fight. At a doorway, on a bridge or in a corridor, every enemy that comes through is burned by it, and a magus holding such a place with a reach weapon is well positioned to take advantage.
 
