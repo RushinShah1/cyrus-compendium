@@ -12,8 +12,8 @@ PLAN = [
  (1, [('H','Versatile Human → Fleet'),('K','Relentless Dedication → Canny Acumen, Warfare Lore'),('A',"Natural Ambition → Magus's Analysis"),('S','Additional Lore (Academia), from the campaign'),('X','Spellstrike, Arcane Cascade, Laughing Shadow, Dimensional Assault')]),
  (2, [('C','Force Fang'),('S','Additional Lore (Warfare)*')]),
  (3, [('G','Toughness'),('G','Prescient Planner, from the campaign'),('I','Athletics to expert'),('X','Rank 2 slots')]),
- (4, [('C','Expansive Spellstrike'),('C','Running Recharge, from the campaign'),('S',"Kreighton's Cognitive Crossover")]),
- (5, [('A','General Training → Incredible Initiative'),('I','Arcana to expert'),('I','Society to expert, from the campaign'),('B','Str, Con, Int, Wis'),('X','Weapon expertise, Reflex expertise, rank 3 slots')]),
+ (4, [('C','Expansive Spellstrike'),('C','Running Recharge, from the campaign'),('S',"Kreighton's Cognitive Crossover"),('I','Arcana to expert, from the campaign')]),
+ (5, [('A','General Training → Incredible Initiative'),('I','Society to expert'),('B','Str, Con, Int, Wis'),('X','Weapon expertise, Reflex expertise, rank 3 slots')]),
  (6, [('C','Reactive Strike'),('S','Magical Shorthand')]),
  (7, [('G','Improvise Strategy'),('I','Athletics to master'),('X','Weapon specialization, studious spells (Gecko Grip, Blur)')]),
  (8, [('C','Fused Staff'),('S','Unmistakable Lore')]),
@@ -98,7 +98,7 @@ def build():
 </tbody></table></div>'''
     page = f'''<div class="page doc" data-page="feats">
 <header class="ph"><h1>Feat paths</h1>
-<p class="lede">Human Laughing Shadow magus, levels 1 to 20. Class feats are set at every level. The campaign adds a skill feat at 1, a general feat at 3, a class feat at 4 and a skill increase at 5. Feat levels follow the magus in <em>Impossible Magic</em>. Ratings assume one or two fights a day with rests between them.</p></header>
+<p class="lede">Human Laughing Shadow magus, levels 1 to 20. Class feats are set at every level. The campaign adds a skill feat at 1, a general feat at 3, a class feat and a skill increase at 4. Feat levels follow the magus in <em>Impossible Magic</em>. Ratings assume one or two fights a day with rests between them.</p></header>
 <nav class="jumpbar scroll">{nav}</nav>
 <h2 id="f-plan">Level plan</h2><p class="muted">Select a feat to open its details beside the plan. *If Warfare Lore is already trained from the background, the table's duplicate-training rule moves that training to another Lore (Engineering or Undead).</p>
 {tl}
