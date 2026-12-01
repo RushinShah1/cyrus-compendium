@@ -13,13 +13,13 @@ PLAN = [
  (2, [('C','Force Fang'),('S','Additional Lore (Warfare)*')]),
  (3, [('G','Toughness'),('G','Prescient Planner, from the campaign'),('I','Athletics to expert'),('X','Rank 2 slots')]),
  (4, [('C','Expansive Spellstrike'),('C','Running Recharge, from the campaign'),('S',"Kreighton's Cognitive Crossover"),('I','Arcana to expert, from the campaign')]),
- (5, [('A','General Training → Incredible Initiative'),('I','Society to expert'),('B','Str, Con, Int, Wis'),('X','Weapon expertise, Reflex expertise, rank 3 slots')]),
+ (5, [('A','General Training → Incredible Initiative'),('I','Diplomacy to expert'),('B','Str, Con, Int, Wis'),('X','Weapon expertise, Reflex expertise, rank 3 slots')]),
  (6, [('C','Reactive Strike'),('S','Magical Shorthand')]),
  (7, [('G','Improvise Strategy'),('I','Athletics to master'),('X','Weapon specialization, studious spells (Gecko Grip, Blur)')]),
  (8, [('C','Fused Staff'),('S','Unmistakable Lore')]),
  (9, [('A','Multitalented → Witch Dedication'),('I','Arcana to master'),('X','Expert spellcasting, Perception expertise, Dimensional Assault reaches full Speed')]),
  (10,[('C','Dimensional Disappearance'),('S','Courtly Graces'),('B','Str, Con, Int, Wis')]),
- (11,[('G',"Axuma's Awakening (reflavoured)"),('I','Diplomacy to expert'),('X','Studious: Haste, Ghostly Weapon')]),
+ (11,[('G',"Axuma's Awakening (reflavoured)"),('I','Society to expert'),('X','Studious: Haste, Ghostly Weapon')]),
  (12,[('C','Sprinting Spellstrike'),('S','Titan Wrestler')]),
  (13,[('A','Advanced General Training → Prescient Consumable'),('I','Society to master'),('X','Weapon mastery, studious: Fly, Translocate')]),
  (14,[('C','Hasted Assault (optional: Spell Parry)'),('S','Quick Jump')]),
@@ -100,7 +100,7 @@ def build():
 <header class="ph"><h1>Feat paths</h1>
 <p class="lede">Human Laughing Shadow magus, levels 1 to 20. Class feats are set at every level. The campaign adds a skill feat at 1, a general feat at 3, a class feat and a skill increase at 4. Feat levels follow the magus in <em>Impossible Magic</em>. Ratings assume one or two fights a day with rests between them.</p></header>
 <nav class="jumpbar scroll">{nav}</nav>
-<h2 id="f-plan">Level plan</h2><p class="muted">Select a feat to open its details beside the plan. *If Warfare Lore is already trained from the background, the table's duplicate-training rule moves that training to another Lore (Engineering or Undead).</p>
+<h2 id="f-plan">Level plan</h2><p class="muted">Select a feat to open its details beside the plan. *Warfare Lore is already trained from the background, so that training goes to Undead Lore instead.</p>
 {tl}
 <h2 id="f-decide">Decisions still open</h2>{decide}
 <h2 id="f-features">Class features and focus spells</h2><p class="muted">Rules Cyrus uses every turn.</p>{feats_feat}
