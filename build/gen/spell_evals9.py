@@ -1512,3 +1512,13 @@ w('Sound Body', """Sound Body removes blindness, deafness, sickness, weakness or
 
 w('Shock to the System', """Shock to the System brings back someone who died within the last round, heals them and quickens them. Undoing a death is worth almost any price, and this does it for two actions without a ritual. Once Cyrus can use occult scrolls, a scroll of it is the best protection his side can carry, and a wand is better still.""")
 
+
+
+E['Elemental Counter'] = ('000300', 'C--', ' '.join("""Elemental Counter is a narrow but strong answer to enemy spells of
+six elements, because on a success it cancels the spell for everyone it would have affected. As a reaction, Cyrus
+gives up a prepared slot of the element that counters the incoming spell and attempts to counteract it, using that
+slot's rank. Water counters fire, which is the pairing most likely to arise, so a prepared Briny Bolt can stop a fire
+spell up to one rank higher than its slot on a successful check. It does nothing against cold, electricity, acid or
+sonic spells, and against the others it needs the right element prepared that day. It also uses the reaction he
+wants for Reactive Strike and one of his prepared cantrips, so it is worth preparing when spellcasters who use fire
+are expected.""".split()))
