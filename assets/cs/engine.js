@@ -901,7 +901,15 @@ class Engine {
     // strikes
     out.strikes = this.strikes(S);
     // resources
-    out.focusMax = Math.min(sys.resources.focus.max || 0, sys.resources.focus.cap || 3);
+    // Player Core: the pool holds one Focus Point for each focus spell known, to a maximum of 3
+    const CONFLUX = {'laughing-shadow': 'dimensional-assault', 'sparkling-targe': 'shielding-strike', 'inexorable-iron': 'thunderous-strike', 'starlit-span': 'shooting-star', 'twisting-tree': 'spinning-staff', 'twofold-tine': 'force-fling', 'volatile-spark': 'booming-blast'};
+    const focusKnown = new Set();
+    for (const it of S.items) {
+      const r = it && it.r; if (!r || r.t !== 'feat') continue;
+      const sl = CONFLUX[r.sl] || r.sl, sp = this.db.e['sp:' + sl];
+      if (sp && (sp.tr || []).includes('focus') && !(sp.tr || []).includes('cantrip')) focusKnown.add(sl);
+    }
+    out.focusMax = Math.min(Math.max(sys.resources.focus.max || 0, focusKnown.size), sys.resources.focus.cap || 3);
     out.heroMax = sys.resources.heroPoints.max;
     out.dyingMax = 4 - ((S.ch.conditions || {}).doomed || 0);
     out.recoveryDC = sys.attributes.dying.recoveryDC;
