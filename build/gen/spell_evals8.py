@@ -70,7 +70,7 @@ w('Dimensional Drop', """A way to put an enemy on the ground that works even whe
 
 It is the right spell against a single strong melee enemy, and a fine opener for the party's other strikers. It does nothing to a creature in the air, and one with a fly Speed can use its reaction to catch itself. Unrelenting Gravity needs a failed save for the same result, and Telekinetic Maneuver needs the Strike to hit.""", grades='ADD', ratings='240000')
 
-w('Dispel Magic', """Irreplaceable on the rare day it is needed and dead weight on the rest. When a fight turns on one enemy spell, a wall, a curse on an ally or a buff on the enemy, nothing else removes it. Its chance depends on the slot it is cast from, so a rank-2 copy only handles weak magic and the copy that matters sits in one of his two highest slots, which he can seldom spare.
+w('Dispel Magic', """Irreplaceable on the rare day it is needed and dead weight on the rest. When a fight turns on one enemy spell, a wall, a curse on an ally or a buff on the enemy, nothing else removes it. Its chance depends on the slot it is cast from, so a rank-2 copy only handles weak magic and the copy that matters sits in one of the two slots of his highest rank, which he can seldom spare.
 
 That is the argument for a scroll of the highest rank he can afford: the answer is on hand without costing daily damage. Prepare it only when he knows he is walking into enemy spellcasters.""")
 
@@ -1364,7 +1364,7 @@ The slower castings that add targets do not fit his turn. Chain Lightning height
 # ───────────────────────── rank 9 ─────────────────────────
 w('Foresight', """An hour of protection for the person who matters most. With his reaction he can make an ally roll a save twice, or make an enemy roll twice and take the worse result on an attack against them. Over a fight that prevents several of the worst outcomes, and an hour often covers both of a day's encounters.
 
-It uses his reaction each time, so it competes with Reactive Strike, and it holds one of his two highest slots. Cast on himself it is strong; cast on the party's healer or most fragile member it may be stronger. It costs no action once the fight begins, which is why it rates so highly.""")
+It uses his reaction each time, so it competes with Reactive Strike, and it holds one of the two slots of his highest rank. Cast on himself it is strong; cast on the party's healer or most fragile member it may be stronger. It costs no action once the fight begins, which is why it rates so highly.""")
 
 w('Remake Physiology', """The heaviest debuff he can deliver. A living target is slowed in its movement and made worse at attacking, defending, casting and seeing, all at once, and it suffers a round of this even on a successful save. On a failure it lasts the fight, and everything the party does to that enemy afterwards is easier.
 

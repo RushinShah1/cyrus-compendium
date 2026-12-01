@@ -347,7 +347,7 @@ w('Dimensional Drop', """Dimensional Drop puts an enemy on the ground even when 
 
 It is the right spell against a single strong melee enemy, and it prepares that enemy well for his allies' attacks. It does nothing to a creature in the air, and one with a fly Speed can use its reaction to stop itself falling. Unrelenting Gravity needs a failed save for the same result, and Telekinetic Maneuver needs the Strike to hit.""")
 
-w('Dispel Magic', """Dispel Magic cannot be replaced on the rare day it is needed and goes unused on all the others. When a fight depends on one enemy spell, whether a wall, a curse on an ally or an enhancement on the enemy, nothing else will remove it. Its chance of success depends on the slot it is cast from, so a rank-2 casting handles only weak magic, and the casting that matters would occupy one of his two highest slots, which he can seldom spare.
+w('Dispel Magic', """Dispel Magic cannot be replaced on the rare day it is needed and goes unused on all the others. When a fight depends on one enemy spell, whether a wall, a curse on an ally or an enhancement on the enemy, nothing else will remove it. Its chance of success depends on the slot it is cast from, so a rank-2 casting handles only weak magic, and the casting that matters would occupy one of the two slots of his highest rank, which he can seldom spare.
 
 A scroll of the highest rank he can afford avoids that cost, since the answer is then at hand without reducing his damage for the day. A prepared slot makes sense only when he knows he will face enemy spellcasters.""")
 
@@ -1049,7 +1049,7 @@ One prepared slot therefore has two excellent uses, as a single-target hit in a 
 
 w('Living Thunderbolt', """Living Thunderbolt does more for the way Cyrus fights than any other spell at this rank. For a minute he flies quickly, slips out of grapples and damages every enemy he moves through, so each Stride he takes on the way to a Spellstrike is also an area attack that costs him no extra action. Flying at that speed also brings every enemy on the battlefield within the range of a single turn.
 
-It takes two actions at the start of a fight and occupies one of his two highest slots, and all of its damage is electricity. Against a group, the total over a minute is far greater than that of any single spell, so it is worth preparing for any large fight from level 11.""")
+It takes two actions at the start of a fight and occupies one of the two slots of his highest rank, and all of its damage is electricity. Against a group, the total over a minute is far greater than that of any single spell, so it is worth preparing for any large fight from level 11.""")
 
 w('Wall of Force', """Wall of Force is the strongest barrier available. It is invisible, almost unbreakable for its one-minute duration and proof against everything physical. It divides an encounter cleanly, shuts out a pursuer or gives his allies a round in which to recover.
 
@@ -1347,7 +1347,7 @@ The slower castings that add targets do not fit his turn. Chain Lightning height
 
 w('Foresight', """Foresight protects one person for an hour. With his reaction, Cyrus can make that ally roll a save twice, or make an enemy roll twice and take the worse result on an attack against them. Over a fight that prevents several of the worst outcomes, and an hour often covers both of a day's encounters.
 
-Each use takes his reaction, which he also wants for Reactive Strike, and the spell occupies one of his two highest slots. It is strong when cast on himself, and may be stronger on his side's healer or its most fragile member. It costs no action once a fight has begun, which is the main reason it is rated so highly.""")
+Each use takes his reaction, which he also wants for Reactive Strike, and the spell occupies one of the two slots of his highest rank. It is strong when cast on himself, and may be stronger on his side's healer or its most fragile member. It costs no action once a fight has begun, which is the main reason it is rated so highly.""")
 
 w('Remake Physiology', """Remake Physiology is the heaviest penalty Cyrus can impose on an enemy. A living target is slowed in its movement and made worse at attacking, defending, casting and seeing, all at once, and it suffers a round of this even on a successful save. On a failure the effects last for the fight, and everything his allies then do to that enemy is easier.
 
