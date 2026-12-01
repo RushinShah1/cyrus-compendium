@@ -650,3 +650,269 @@ Diplomat's Charcuterie gives a +1 item bonus to Diplomacy checks to Make an Impr
 Sense Motive until the next daily preparations, for 9 gp. Cyrus often speaks for his allies with a modest Charisma,
 so a day-long bonus to the first impression is worth having before an audience or negotiation. It takes 10 minutes
 to eat.""")
+
+
+# ───────── Items for saves, senses, movement and storage ─────────
+def _iw(n, r, g, cat, slot, plan, band, ev):
+    I[n] = dict(r=r, g=g, cat=cat, slot=slot, plan=plan, band=band, ev=' '.join(ev.split()))
+
+
+_iw("Lover's Gloves", '020002', 'B', 'Worn item', 'Invested', (8, 'Option'), 'Levels 8+', """
+Lover's Gloves are the strongest use of the gloves slot for Cyrus, because they give +1 to Diplomacy at all times and
+a daily bond that protects someone he cares about. For one action, once a day, he takes the hands of a willing creature
+he has strong positive feelings for, of any kind, and it gains a +1 status bonus to all saving throws and 10 temporary
+Hit Points for 10 minutes. If the feeling is returned, Cyrus gains the same, and for that time both of them turn a
+success against a negative emotion effect into a critical success. The bonus is a status bonus, so it adds to his
+resilient rune but not to Heroism or Impeccable Flow, and the ten-minute duration means it is used just before a fight
+he can see coming.""")
+
+_iw('Gaze of the Mantis', '030002', 'A', 'Worn item', 'Invested', (11, 'Option'), 'Levels 11+', """
+Gaze of the Mantis is a strong eyepiece from level 11, because Cyrus can no longer be flanked, which removes the most
+common way enemies make him off-guard. He fights in the middle of a melee with a reach weapon, where several enemies
+can often surround him, and every flank they form costs him 2 Armour Class. The +2 item bonus to visual Perception
+overlaps with Sunweave's item bonus, and the glasses take the eyepiece slot that greater Obsidian Goggles would use,
+so wearing them means finding darkvision elsewhere.""")
+
+_iw('Mask of the Mantis', '000003', 'C', 'Worn item', 'Invested', (5, 'Situational'), 'Levels 5+, greater from 11', """
+Mask of the Mantis gives +1 to all Perception checks and, once a day, casts Darkvision or See the Unseen on Cyrus. The
+greater mask casts them at 5th rank, at which Darkvision lasts until his next preparations, so it answers darkness
+for a whole day without using the eyepiece slot. It takes the head slot, though, which Tactician's Helm already fills,
+and its Perception bonus overlaps with Sunweave's, so it suits him only if the helm gives way.""")
+
+_iw('Belt of the Five Kings', '000003', 'C', 'Worn item', 'Invested', (9, 'Situational'), 'Levels 9+', """
+Belt of the Five Kings gives permanent darkvision and the Dwarven language, along with small bonuses when dealing with
+dwarves, giants and orcs. It takes the belt slot that the Retrieval Belt already uses, and the Retrieval Belt saves an
+action each time Cyrus uses an item, so the belt is worth wearing only if darkness costs him more than that.""")
+
+_iw('Tremorsensors', '000002', 'C', 'Worn item', 'Affixed to armour', (4, 'Situational'), 'Levels 4+', """
+Tremorsensors give imprecise tremorsense to 20 feet for 10 minutes once a day, which tells Cyrus where an invisible or
+hidden creature on the ground is standing without spending an action to Seek. The range is short and the sense does
+nothing against flying creatures, so it is a cheap fallback rather than a full answer to invisibility.""")
+
+_iw('Stalk Goggles', '020001', 'C', 'Worn item', 'Invested', (4, 'Situational'), 'Levels 1+', """
+Stalk Goggles give all-around vision for a minute once a day, and for that minute Cyrus cannot be flanked, which covers
+most of one fight for 20 gp. Activating them takes one action. They take the eyepiece slot, so they compete with
+Obsidian Goggles, and the choice is between darkvision for an hour and immunity to flanking for a minute.""")
+
+_iw('Collar of the Shifting Spider', '000303', 'B', 'Worn item', 'Worn, not invested', (5, 'Option'), 'Levels 5+', """
+Collar of the Shifting Spider saves the action of drinking a mutagen, because a mutagen loaded into it takes effect as
+Cyrus rolls initiative, at half its usual duration. With a moderate Prey Mutagen that means a +20-foot status bonus to
+Speed for five minutes from the first moment of every fight, which lengthens Dimensional Assault without spending
+anything once the fight has begun. It does not need to be invested, and it is only as good as the mutagens he is
+willing to use, since most carry a drawback.""")
+
+_iw("Vaultbreaker's Harness", '000402', 'B', 'Worn item', 'Invested', (6, 'Option'), 'Levels 6+', """
+Vaultbreaker's Harness gives a +10-foot item bonus to Speed for a minute each time Cyrus spends an action to cinch it,
+with no limit on how often, so it is the largest lasting Speed bonus he can have before level 9. It replaces the Shawl
+of Seasons' +5 rather than adding to it. With Arcane Cascade that takes him to 45 feet, and with Tailwind's +10 status
+bonus in place of Arcane Cascade's to 50, where Dimensional Assault reaches 25 feet. It also carries thieves' tools and
+a crowbar that return each sunset, and it uses the backpack slot, which nothing else he wears needs.""")
+
+_iw('Sleeves of Storage', '000203', 'B', 'Worn item', 'Invested', (4, 'Option'), 'Levels 4+, greater from 9', """
+Sleeves of Storage carry 10 Bulk of items without adding to Cyrus's load, 40 Bulk in the greater version at 9, and he
+can take any item out with one free hand as a single Interact action. No single item can be more than 1 Bulk, but
+scrolls, potions, tools and supplies all fit, so the sleeves serve as an invested store that never has to be put down
+and opened. They can also shelter a Tiny familiar for an hour, and they take the garment slot.""")
+
+_iw("Squire's Tabard", '000310', 'C', 'Worn item', 'Invested', (2, 'Situational'), 'Levels 2+', """
+Squire's Tabard lets Cyrus Stride twice for one action once a day, ignoring difficult terrain, provided he ends next to
+an ally. That is an extra action's worth of movement for 25 gp, but the requirement to end beside an ally limits it to
+moments when he is going to someone's aid, and it takes the garment slot that Sleeves of Storage would use.""")
+
+_iw("Quick Runner's Shirt", '000300', 'C', 'Worn item', 'Invested', (5, 'Situational'), 'Levels 5+', """
+Quick Runner's Shirt spends two actions on two Strides with a +10-foot item bonus, once an hour, so the standard shirt
+adds 20 feet of movement without saving an action. The greater version, which Strides three times for the same two
+actions, is the one worth wearing, since that is an extra action of movement in each fight.""")
+
+_iw('Boots of Quick Marching', '000320', 'B', 'Worn item', 'Invested', (3, 'Option'), 'Levels 3+', """
+Boots of Quick Marching let Cyrus Step twice for one action once a day, which is the cheapest way to move 10 feet
+without triggering reactions. That matters most on the turn he needs to leave the reach of an enemy with Reactive
+Strike, and the boots also double how long he can Hustle. They take the shoes slot until a Speed item needs it.""")
+
+_iw('Clockwork Heels', '000300', 'C', 'Worn item', 'Worn, not invested', (7, 'Situational'), 'Levels 7+', """
+Clockwork Heels give a +5-foot item bonus to Speed without being invested, which is their one advantage over the Shawl
+of Seasons. The two bonuses are of the same type and do not add together, so the heels matter only if the shawl's
+investment is needed elsewhere.""")
+
+_iw('Backfire Mantle', '020000', 'C', 'Worn item', 'Invested', (3, 'Situational'), 'Levels 3+, greater from 8', """
+Backfire Mantle gives a +1 circumstance bonus to Reflex saves against Cyrus's own spells and his allies', +2 from the
+greater version, and resists splash damage from their alchemical items. It helps when his allies' area spells
+regularly catch him in melee, but it does nothing against an enemy's spells, and it takes the cloak slot that the
+Cloak of Social Graces uses.""")
+
+_iw('Dweomerveil', '010102', 'C', 'Worn item', 'Invested', (8, 'Situational'), 'Levels 8+', """
+Dweomerveil's +1 item bonus to saves against one chosen tradition is the same size as the resilient rune's bonus to
+all saves from level 8, so the two do not add together. Its value is the reaction that teleports Cyrus up to 30 feet,
+or 45 on a critical success, once a day after he succeeds at a save against a spell of that tradition, which can take
+him out of a lingering area or away from a caster.""")
+
+_iw('Psychopomp Mask', '030000', 'B', 'Worn item', 'Invested', (1, 'Option'), 'Levels 1+', """
+Psychopomp Mask is a 5 gp safeguard against death. The first time Cyrus starts a turn at dying 3 or worse, he stops
+dying and stays unconscious at 0 Hit Points instead of rolling a recovery check. It works once and then cannot work
+again for a year, and it takes the mask slot, but at its price it is worth wearing whenever no other mask is.""")
+
+_iw('Golden Legion Epaulet', '100002', 'B', 'Worn item', 'Invested', (3, 'Option'), 'Levels 3+', """
+Golden Legion Epaulet gives Cyrus and every ally within 60 feet who follows his order a +1 status bonus to attack rolls,
+damage rolls and saves against fear until the start of his next turn, once a day for one action. Used in the round in
+which his allies all attack, that improves every Strike they make, and the epaulet takes a slot that nothing else he
+wears uses.""")
+
+_iw('Bracers of Pain', '030000', 'B', 'Worn item', 'Invested', (12, 'Option'), 'Levels 12+', """
+Bracers of Pain are strongest for their activation. Whenever an effect makes Cyrus immobilized, slowed, stupefied or
+paralysed, he can attempt to counteract it as a free action at rank 6 with a +22 modifier, with no daily limit, which
+can undo a paralysis before it costs him a turn. Their +2 item bonus to Will saves is one higher than his resilient
+rune until level 14, when the greater rune matches it. They take the bracers slot, which nothing else he wears uses.""")
+
+_iw('Bloodstride Boots', '000402', 'C', 'Worn item', 'Invested', (13, 'Situational'), 'Levels 13+', """
+Bloodstride Boots cast Translocate on Cyrus once an hour for two actions, which gives him a reliable escape or approach
+in every fight. From level 13 he can prepare Translocate himself as a studious spell, so the boots mainly save a slot,
+and they take the shoes slot that a Speed item would use.""")
+
+_iw('Corpseward Pendant', '000003', 'C', 'Worn item', 'Invested', (5, 'Situational'), 'Levels 5+', """
+Corpseward Pendant makes Cyrus undetectable to undead for ten minutes, once an hour, until he attacks or touches one.
+It lets him scout past mindless undead, but intelligent ones can resist it with a DC 18 Will save that falls behind
+their saves as he gains levels, so its value lasts only through the early and middle levels.""")
+
+_iw("Lookout's Spyglass", '000002', 'C', 'Held item', 'Held', (2, 'Situational'), 'Levels 2+', """
+Lookout's Spyglass gives a +1 item bonus to the next initiative roll within an hour after a minute spent studying the
+surroundings, once a day. Before Sunweave it is a cheap way to act earlier in a fight Cyrus is about to begin, but from
+level 7 Sunweave's item bonus is the same size and the two do not add together.""")
+
+_iw('Floppy Rag Doll', '210000', 'C', 'Held item', 'Held', (4, 'Situational'), 'Levels 4+', """
+Floppy Rag Doll stops an enemy within 30 feet from using reactions for the rest of Cyrus's turn even on a successful
+Will save, once an hour, which is what he needs before a Spellstrike next to an enemy with Reactive Strike. Two costs
+limit it. It is held in one hand, which means letting go of Aspera with one hand and taking hold again, and its
+activation is a manipulate action that can itself trigger the reaction if he is already in reach. Its fixed DC of 19
+also falls behind enemies' Will saves after the early levels.""")
+
+_iw('Tome of Dripping Shadows', '000001', 'D', 'Held item', 'Held', (10, 'Situational'), 'Levels 10+', """
+Tome of Dripping Shadows gives darkvision only while it is held, which Cyrus cannot do with Aspera in both hands, and
+its other benefits apply to shadow spells he seldom prepares. It is useful only for darkvision outside a fight.""")
+
+_iw("Dragon's Eye Charm", '100002', 'C', 'Held item', 'Held', (7, 'Situational'), 'Levels 7+', """
+Dragon's Eye Charm has four uses, each once a day: a fire attack spell at a fixed +13 attack, darkvision while he
+sustains it for up to ten minutes, fire resistance 5 for ten minutes and the Draconic language. The darkvision needs a
+hand on the charm and an action every round, so it serves for exploring a dark place rather than fighting in one, and
+its other uses are minor.""")
+
+_iw('Hardlight Buckler', '030000', 'B', 'Worn item', 'Invested', (6, 'Option'), 'Levels 6+', """
+Hardlight Buckler gives Cyrus a shield that needs no hand. For one action he gains a +1 circumstance bonus to Armour
+Class and can Shield Block damage from any attack, spell or magical effect with Hardness 6, or 10 from the greater
+version. Unlike the Shield cantrip, blocking does not lock it out for ten minutes, so he can block every round until the
+shield is destroyed, and it repairs itself while broken. The cantrip's Hardness grows faster, so from level 5 the
+buckler's advantage is repeated use rather than size, and its Shield Block uses the same reaction as Reactive
+Strike.""")
+
+_iw('Sihedron Medallion', '020000', 'B', 'Worn item', 'Invested', (5, 'Option'), 'Levels 5+, greater from 9', """
+Sihedron Medallion gives Cyrus 10 temporary Hit Points for eight hours once a day, so a single activation in the
+morning covers every fight that day. The greater version at 9 raises that to 16 and adds a +1 item bonus to saves, and
+the major version at 15 a +2 bonus, but those bonuses are the same size as his resilient runes at those levels and do
+not add to them.""")
+
+_iw('Fearless Sash', '010000', 'C', 'Worn item', 'Invested', (7, 'Situational'), 'Levels 7+', """
+Fearless Sash gives a +1 status bonus to saves against fear and once a day reduces the frightened value of Cyrus and of
+allies next to him by 1. It takes the belt slot that the Retrieval Belt uses, and fear is one effect among many, so it
+does not justify giving up the belt.""")
+
+_iw('Thunder Helm', '010000', 'D', 'Worn item', 'Invested', (5, 'Situational'), 'Levels 5+', """
+Thunder Helm gives a +1 circumstance bonus to saves against auditory and visual effects at the cost of a −1 penalty to
+Perception checks that rely on sight or hearing, which includes most initiative rolls. Its daily burst of gunfire
+strikes everyone within 20 feet, his allies included, and the helm takes the head slot that Tactician's Helm uses.""")
+
+_iw('Pyrefeather Cloak', '020000', 'C', 'Worn item', 'Invested', (3, 'Situational'), 'Levels 3+', """
+Pyrefeather Cloak answers fire. As a reaction to a fire effect, Cyrus gains fire resistance 5 and a +1 circumstance
+bonus to the save against it, and can attempt at once to end persistent fire damage. Fire is a common damage type for
+spellcasters and many creatures, but the reaction competes with Reactive Strike, and the cloak takes the slot that the
+Cloak of Social Graces uses.""")
+
+_iw("Metuak's Pendant", '010002', 'C', 'Worn item', 'Invested', (5, 'Situational'), 'Levels 5+', """
+Metuak's Pendant gives a +1 item bonus to saves against mental effects that would confuse, control, frighten or
+stupefy Cyrus, +2 if a fiend is the source. After he succeeds at one of those saves it gives him and every ally within
+30 feet a +1 status bonus against the same effects for a minute, once an hour. From level 8 the resilient rune's bonus
+equals the item bonus, so what remains is the protection for his allies, which is worth most against enemies that
+rely on fear or control.""")
+
+
+# consumables
+_cn('Static-Muscular Relay', '040000', 'B', 'Healing and defence', """
+Static-Muscular Relay gives a +2 circumstance bonus to Armour Class and Reflex saves for a minute, ending early the
+first time Cyrus is hit by an attack or fails a Reflex save. A circumstance bonus adds to his armour, runes and any
+status bonus, so at the start of a hard fight it makes him markedly harder to hit and better at avoiding area damage.
+It takes one action and a free hand, so it is easiest to use before he takes hold of Aspera or from a Retrieval
+Belt.""")
+
+_cn('Wine of the Blood', '030000', 'B', 'Healing and defence', """
+Wine of the Blood heals 2d10 Hit Points, attempts to counteract every negative emotion effect on Cyrus at rank 3 with a
++9 modifier, and gives a +1 status bonus to Will saves, +2 against emotion effects, for a minute. It is a remedy for
+fear and despair once they have taken hold, which most healing does not touch, and as a potion it can be loaded into a
+Potion Patch and drunk without a free hand. Its counteract modifier is fixed, so it becomes less reliable against
+higher-level enemies after the middle levels.""")
+
+_cn('Star of Cynosure', '030000', 'B', 'Healing and defence', """
+Star of Cynosure turns a failed Will save against a mental spell into a success, or a critical failure into a failure,
+and gives a +2 status bonus to saves against mental spells for the next minute. Cyrus has the master proficiency in
+Will saves that it requires from level 9, and activating it costs no action. It is activated before the roll, so it is
+spent on the save he judges most dangerous.""")
+
+_cn('Heartening Missive (Rabbit)', '020000', 'C', 'Healing and defence', """
+The rabbit Missive gives a +1 item bonus to Reflex saves for 24 hours, and the bull and turtle versions do the same for
+Fortitude and Will, each for 50 gp. A recipient can benefit from only one missive a day, and it is addressed to a
+creature the writer knows, so it is usually an ally who sends one to Cyrus. From level 8 the resilient rune gives the
+same bonus to every save, so the missives matter only from levels 5 to 7.""")
+
+_cn('Darkvision Elixir', '000003', 'B', 'Mission supplies', """
+Darkvision Elixir gives darkvision for ten minutes, an hour or a full day depending on the version, at 6, 11 and 90 gp.
+The moderate elixir covers most delves into darkness, and the greater one is the cheapest way to have darkvision all
+day without an item slot, which makes it the main alternative to Obsidian Goggles when the eyepiece slot holds
+something else.""")
+
+_cn('Dragonfly Potion', '020400', 'B', 'Movement', """
+Dragonfly Potion gives a fly Speed equal to Cyrus's land Speed for a minute and stops enemies of his level or lower from
+flanking him. Flight at his full Speed, together with Dimensional Assault, lets him reach an enemy anywhere on the
+field, and as a potion it can be loaded into a Potion Patch and drunk without a free hand.""")
+
+_cn('Ommatophoric Mutagen', '020001', 'C', 'Healing and defence', """
+Ommatophoric Mutagen gives all-around vision for a minute, so Cyrus cannot be flanked, along with a +2 item bonus to
+visual Perception checks. It costs a −2 penalty to saves against visual effects for the same minute, which is a real
+risk against enemies with gazes or blinding light. A Collar of the Shifting Spider can inject it at initiative for half
+the duration.""")
+
+_cn('Juggernaut Mutagen', '020000', 'C', 'Healing and defence', """
+Juggernaut Mutagen gives an item bonus to Fortitude saves and temporary Hit Points, and the greater version turns
+successful Fortitude saves into critical successes. Its −2 penalty to Will saves, Perception and initiative works
+against what Cyrus relies on to act first and resist control, so it is worth drinking only against an enemy whose
+threat is entirely physical, such as a poisonous creature.""")
+
+_cn('Serene Mutagen', '010000', 'D', 'Healing and defence', """
+Serene Mutagen strengthens Will saves, especially against mental effects, but it takes 1 from Cyrus's attack rolls and
+spell DCs and 1 from every damage die. Those are the numbers his whole contribution in a fight depends on, so it suits
+only a situation in which he does not expect to fight.""")
+
+_cn('Quicksilver Mutagen', '010300', 'C', 'Movement', """
+Quicksilver Mutagen gives an item bonus to Reflex saves and a status bonus to Speed, +2 and 10 feet for ten minutes in
+the moderate version, and the Speed bonus replaces Arcane Cascade's 5 feet rather than adding to it. It costs Hit
+Points equal to twice his level that cannot be restored while it lasts, and −2 to Fortitude saves, so it trades
+durability for speed in a way that suits a chase better than a fight.""")
+
+_cn('Sanguine Mutagen', '010000', 'D', 'Healing and defence', """
+Sanguine Mutagen gives an item bonus to Fortitude and Reflex saves, larger against disease and poison, but every
+slashing or piercing hit then gives Cyrus 1d6 persistent bleed damage. He fights in melee, where those hits are
+frequent, so the drawback outweighs the bonus except against diseases and poisons outside combat.""")
+
+_cn('Snarling Badger', '020000', 'C', 'Healing and defence', """
+Snarling Badger casts Heroism on Cyrus as a free action when he recovers from dying, so he returns to the fight with a
++1 status bonus to attacks, saves and checks, +2 from the moderate version. It does nothing until he has already
+fallen, but that is when a bonus to his next saves matters most, and the Heroism lasts until it expires or he is no
+longer wounded.""")
+
+_cn('Conrasu Coin (Arbiter)', '000003', 'B', 'Mission supplies', """
+The arbiter coin gives a +2 circumstance bonus to one Diplomacy check to Make an Impression for 7 gp, and activating it
+costs no action. A circumstance bonus adds to his item bonuses to Diplomacy, so it is a cheap way to make a first
+impression count when a meeting matters.""")
+
+C['Bottled Omen']['g'] = 'B'
+C['Bottled Omen']['ev'] = ' '.join("""
+Bottled Omen lets Cyrus roll a saving throw twice and keep the better result, at any point in the minute after drinking
+it. He chooses whether to use it on each save, so it can be kept for the one that matters, though the minute is short
+and it has to be drunk as a fight begins. As a potion it can be loaded into a Potion Patch and drunk for one action
+without letting go of Aspera.""".split())
