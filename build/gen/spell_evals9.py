@@ -166,7 +166,10 @@ w('Leaden Steps', """Leaden Steps makes its target weak to electricity, so every
 
 Maintaining the spell takes an action each round, the same action Cyrus needs for recharging, and on a successful save it lasts only a moment. It repays the effort when several of his allies also deal electricity damage. When he is the only one who does, the turn spent casting it usually costs more damage than the weakness returns.""")
 
-w('Command', """Command does nothing when the target succeeds at its save, and against a capable enemy that is the likely result. When it does work it wastes one of the enemy's actions. Fear uses the same slot and always achieves something, which leaves little reason to prepare this.""")
+w('Command', """Command is a solid Will spell whose effect is all or nothing, and when it works it usually costs the enemy two actions rather than one. An enemy made to drop prone has to spend another action to Stand, one made to run away has to come back, and one made to release what it holds has to pick it up again, which against an enemy holding a weapon, a staff or an important object can matter more than the actions. Until it has obeyed, the target also can't take reactions, so his allies can move past it or cast beside it for the rest of the round without provoking.
+
+On a successful save it does nothing, and against a capable enemy that is a likely result. Fear uses the same slot and always achieves something, so it remains the more reliable choice, and Command is the stronger one against an enemy with a weak Will whose next turn matters.""")
+E['Command'] = (E['Command'][0], 'BCD', E['Command'][2])
 
 w('Curse of Slippery Steps', """Curse of Slippery Steps hampers one enemy's movement. That can spoil a charge or slow someone who is running, but it does not stop the enemy attacking, and Tangle Vine does something similar as a cantrip. It is not worth a slot.""")
 

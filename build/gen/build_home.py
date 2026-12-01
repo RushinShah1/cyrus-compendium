@@ -4,7 +4,7 @@ from kit import ic
 TILES = [
     ('sheet', 'sheet', 'Character sheet', 'Build and play Cyrus or any character, with full calculation, inventory, gold and spells.'),
     ('spells', 'spells', 'Spells, scrolls and wands', 'Arcane and occult spells, ranks 0 to 9, with grades by source.'),
-    ('feats', 'feats', 'Feat paths', 'Level 1 to 16 plan and every feat considered.'),
+    ('feats', 'feats', 'Feat paths', 'Level 1 to 20 plan and every feat considered.'),
     ('aspera', 'aspera', 'Aspera', 'The relic weapon, its gifts, stave and runes.'),
     ('items', 'items', 'Itemisation', 'Purchase plan by level, runes and the item catalogue.'),
     ('consumables', 'consumables', 'Consumables', 'What to carry and when to use it.'),

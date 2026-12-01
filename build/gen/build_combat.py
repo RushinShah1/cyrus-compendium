@@ -152,11 +152,21 @@ def defence_table():
 
 
 PARTY = [
-    ('Mira', 'Champion', 'Divine (focus spells)', "Her champion's reaction covers allies within 15 feet, so end turns inside that distance and flank with her from 10 feet."),
-    ('Cassius', 'Fighter', 'None', "Trip, flank or frighten the enemy he is fighting. A tripped enemy that Stands provokes his Reactive Strike."),
-    ('Yara', 'Cleric', 'Divine', "Carry emergency healing so hers is not the only source. Agree who prepares Dispel Magic and Fly."),
-    ('Theldren', 'Druid', 'Primal', "Haste, Slow, Fireball, Fly and Dispel Magic are on both lists, so agree who prepares each. Say where Cyrus will end his turn before an area spell goes down."),
+    ('Mira', 'Champion', 'Divine (focus spells)', "Her Glimpse of Redemption triggers when an enemy in her 15-foot aura damages an ally in it: the ally takes no damage or gains resistance to it, and an enemy that refuses becomes enfeebled 2, or stupefied 2 with Weight of Guilt. Ending turns within 15 feet of her keeps Cyrus covered, including against a Reactive Strike that his Spellstrike provokes. Flank with her from 10 feet."),
+    ('Cassius', 'Fighter', 'None', "He fights with sword and shield when the extra AC matters, and grapples with Combat Grab and Slam Down at other times. An enemy he holds is already off-guard, so Cyrus should Trip a different enemy rather than that one. He has Reactive Strike, so a tripped enemy within his reach provokes him when it Stands, and from level 6 it provokes Cyrus as well. On an enemy he isn't holding, flanking with him gives off-guard."),
+    ('Yara', 'Cleric', 'Divine', "She heals from range and has a low AC, so she is the ally most at risk when an enemy reaches the back line, and Cyrus is the front-line character best placed to drop back and stand between them. Carry emergency healing so hers is not the only source, and agree who prepares Dispel Magic and Fly."),
+    ('Theldren', 'Druid', 'Primal', "Tempest Surge makes an enemy clumsy 2 for a round on a failed save. This stacks with off-guard, lowers its AC further and makes a Trip against its Reflex DC easier. He has Incredible Initiative, so Scout's bonus adds nothing to his own roll and he loses least by taking that activity. Haste, Slow, Fireball, Fly and Dispel Magic are on both lists, so agree who prepares each, and say where Cyrus will end his turn before an area spell goes down."),
     ('Adrian', 'Animist', 'Divine', "His apparitions change from day to day, so ask which defence his spells target that day."),
+]
+
+EXPLORATION = [
+    ('Scout', "Scout gives every member of the party a +1 circumstance bonus to initiative when the next encounter begins. Until level 5 it raises Cyrus's own roll as well. From level 5 Incredible Initiative already gives him a +2 circumstance bonus, so Scout adds nothing to his roll, but it still helps everyone else. It is best taken by whoever gains least from the other activities."),
+    ('Investigate', "Investigate makes secret Recall Knowledge checks on clues as the party travels, using any relevant skill. Cyrus's Arcana, Society and two Lores make it the activity that uses his skills best, and on an unhurried route through ruins, wards or old writing it finds things the rest of the party is less likely to."),
+    ('Detect Magic', "Detect Magic casts the cantrip at intervals so that no magical aura is missed, and at 150 feet a minute or slower it finds a magical trap before the party walks into it. Only one person needs to do it, and any of the spellcasters can."),
+    ('Repeat a Spell', "Repeating Shield keeps it in effect when a fight starts, so Cyrus has +1 AC and can Shield Block before his first turn. It is the most useful choice where an ambush is likely or enemies are likely to act first. A block before his turn still starts the 10-minute wait before he can cast Shield again."),
+    ('Search', "Search finds hidden doors and hazards using Perception. Cyrus is an expert in Perception from level 1 and gains an item bonus from Sunweave at 7, but an ally with high Wisdom will usually roll higher."),
+    ('Avoid Notice', "Avoid Notice rolls Stealth for initiative instead of Perception, so Cyrus loses any item bonus to Perception. It is worth taking only when the whole party is moving quietly, with the others using Follow the Expert where they are weaker at Stealth."),
+    ('Refocus', "Refocus restores one Focus Point in 10 minutes. With one or two fights a day and rest between them, a short stop after a fight brings the pool back before the next one."),
 ]
 
 
@@ -176,13 +186,14 @@ LEVELS = [
 
 def combat_page():
     nav = ''.join(f'<a href="#" data-to="{a}">{b}</a>' for a, b in [
-        ('cb-levels', 'By level'), ('cb-turns', 'Turn patterns'), ('cb-grid', 'Positioning'), ('cb-off', 'Off-turn'), ('cb-def', 'Targeting'), ('cb-party', 'Party'), ('cb-act', 'Actions')])
+        ('cb-levels', 'By level'), ('cb-turns', 'Turn patterns'), ('cb-grid', 'Positioning'), ('cb-off', 'Off-turn'), ('cb-def', 'Targeting'), ('cb-explore', 'Exploration'), ('cb-party', 'Party'), ('cb-act', 'Actions')])
     sit = ''.join(f'<a href="#" data-to="{sid}">{h}</a>' for sid, h, _ in SITUATIONS)
+    explore = table(['Activity', 'Use for Cyrus'], [list(e) for e in EXPLORATION])
     party = table(['Character', 'Class', 'Spell tradition', 'Working together'], [list(p) for p in PARTY])
     levels = table(['Levels', 'How a turn works', 'Spells and resources'], [list(r) for r in LEVELS])
     page = f'''<div class="page doc" data-page="combat">
 <header class="ph"><h1>Combat flow and teamwork</h1>
-<p class="lede">Turn patterns by situation and level, positioning, targeting and the party. Focus Points are assumed full at the start of each fight.</p></header>
+<p class="lede">Turn patterns by situation and level, positioning, targeting, exploration and the party. Focus Points are assumed full at the start of each fight.</p></header>
 <nav class="jumpbar scroll">{nav}</nav>
 
 <h2 id="cb-levels">{ic("upgrade")}Play patterns by level</h2>
@@ -204,6 +215,10 @@ def combat_page():
 <h2 id="cb-def">{ic("target")}Targeting by defence</h2>
 <p class="prose">Magus's Analysis and the party's Recall Knowledge should identify the weakest defence. Preparing spells for at least three defences keeps a good Spellstrike available.</p>
 {defence_table()}
+
+<h2 id="cb-explore">{ic("position")}Exploration</h2>
+<p class="prose">Each character takes one exploration activity while travelling, and the choice sets how the next fight begins.</p>
+{explore}
 
 <h2 id="cb-party">{ic("team")}Party</h2>
 {party}
