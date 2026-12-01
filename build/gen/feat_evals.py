@@ -138,3 +138,19 @@ _ev('Exemplar Dedication', "Exemplar Dedication grants an ikon with empowered ef
 _ev('Commander Dedication', "Commander Dedication grants tactics based on Intelligence that move or strengthen allies, and its association with Warfare Lore fits Cyrus closely. It would do a great deal for his allies, but it gives no occult spellcasting, so they would still be without that tradition.")
 _ev('Heroic Presence', "Once a day, for one action, Heroic Presence gives up to 10 willing creatures within 30 feet the effects of a 6th-rank Zealous Conviction: 12 temporary Hit Points and a +2 status bonus to Will saves against mental effects for 10 minutes. That is a benefit for everyone on his side from a single action, from a spell that is not on the arcane list. The temporary Hit Points are few at level 17, so most of its value lies in the Will bonus in fights that involve fear, control or other mental effects.")
 _ev('Sanguine Tenacity', "Sanguine Tenacity treats the enfeebled and drained conditions as 1 lower when their penalties, and the Hit Points that drained removes, are worked out. It also gives resistance 5 to persistent bleed damage and makes that damage easier to end. Enfeebled lowers attack rolls, damage and Athletics checks, so ignoring enfeebled 1 protects both his Spellstrike and his Trip. It needs Constitution +4, which he reaches at 15. It matters only against enemies that inflict those conditions.")
+
+
+f('Spell Parry', '000200', 'C', 'Optional at 14', ' '.join("""
+Spell Parry costs an action for a +1 circumstance bonus to Armour Class and to saves against spells that target Cyrus,
+until his next turn. Area spells do not target him, so they are not covered, and an action is a high price for a magus
+who is already short of them. The bonus to Armour Class is of the same type as the Shield cantrip's, so the two do not
+add together. Its main value is as the requirement for Preternatural Parry, and Aspera's Shadow Synthesis supplies the
+free hand it needs.""".split()))
+
+f('Preternatural Parry', '000400', 'A', 'Optional at 16', ' '.join("""
+Preternatural Parry is a strong defensive reaction, because it adds +2 to Cyrus's Armour Class and saves against the
+Strike, spell attack or spell he most needs to survive, every round. A circumstance bonus adds to his resilient rune and
+to any status bonus, and he decides to use it once he sees what is coming. It does not cover saves against an enemy's
+abilities that are not spells, such as a breath weapon or a poison, and it uses the reaction he otherwise spends on
+Reactive Strike. It requires Spell Parry, so it costs two class feats, and Aspera's Shadow Synthesis supplies the free
+hand both need.""".split()))
