@@ -273,9 +273,10 @@ w('Phantasmal Minion', """Phantasmal Minion summons a servant that fetches and c
 
 w('Shattering Gem', """Shattering Gem gives an ally an even chance of blocking one hit before the gem breaks. Two actions and a slot are a poor price for protection that fails half the time, particularly beside Hidebound or Warping Pull.""")
 
-w('Shockwave', """Shockwave prepares a group of enemies for everyone who fights in melee. Those that fail the save fall prone, and those that succeed are still off-guard for a round, so every result short of a critical success gives Cyrus the extra damage Laughing Shadow adds against off-guard targets and makes his allies' Strikes easier to land. Through Expansive Spellstrike he can point the cone away from his own side.
+w('Shockwave', """Shockwave is a strong use of a rank-1 slot for Cyrus, because it prepares a whole group of enemies for everyone who fights in melee. Those that fail the Reflex save fall prone, and those that succeed are still off-guard until the start of their next turn, so every result short of a critical success makes the following attacks easier to land and gives Cyrus the extra damage Laughing Shadow adds against off-guard targets. A prone enemy also has to spend an action standing up, which provokes Reactive Strike from anyone beside it.
 
-It deals almost no damage, so the turn is spent for the benefit of the attacks that follow, and it is worth casting only when allies are in position to make them. It has no effect on creatures that are flying or otherwise off the ground. From level 4 it is a good use of a rank-1 slot.""")
+Through Expansive Spellstrike his Strike still deals its full damage, so the cost is the damage spell he could have used instead, not his turn. Allies who act with him can move clear of the cone before he casts and then attack the fallen enemies, or attack first and step clear. It deals almost no damage of its own and has no effect on creatures that are flying or otherwise off the ground.""")
+E['Shockwave'] = (E['Shockwave'][0], 'A' + E['Shockwave'][1][1:], E['Shockwave'][2])
 
 w('Sleep', """Sleep is weak in a fight, because a sleeper wakes at the first loud noise or blow and the spell has the incapacitation trait. Its use is in quiet work, such as putting a sentry to sleep before an alarm can be raised, and a scroll covers that.""")
 
