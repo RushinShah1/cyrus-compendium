@@ -1006,14 +1006,14 @@ def _vt(rows):
 
 _ONE = '<span class="pf" title="One action" aria-label="One action">1</span>'
 
-_hb('Reusable Potion Patch', '000503', 'A', 'Item 6+', ['Invested', 'Magical'], [('Usage', 'worn'), ('Bulk', '—')],
-    "<p>This oiled leather pad has a small resealing pocket that holds a single potion against the skin. Filling the patch and affixing it is a 1-minute activity that takes two hands and has the manipulate trait. The potion must be 10th level or lower.</p>"
+_hb('Everfull Potion Patch', '000503', 'A', 'Item 6+', ['Invested', 'Magical'], [('Usage', 'worn'), ('Bulk', '—')],
+    "<p>This oiled leather pad has a small resealing pocket that holds a single potion against the skin. It never wears out, however often it is refilled. Filling the patch and affixing it is a 1-minute activity that takes two hands and has the manipulate trait. The potion must be 10th level or lower.</p>"
     f"<p><strong>Activate</strong> {_ONE} (concentrate); <strong>Frequency</strong> once per day; <strong>Effect</strong> The potion in the patch affects you without you needing to hold it.</p>"
     "<p>Unlike an ordinary <em>potion patch</em>, this patch isn't used up when activated, and you can fill it again, though you can't activate it again until the next day. A potion left in the patch loses its magic at your next daily preparations. Only one potion patch of any kind works on you at a time; affixing another negates the magic of the first.</p>"
-    + _vt([('Reusable Potion Patch', 6, '200 gp', '<span class="muted">Base version</span>'),
-           ('Reusable Potion Patch (Greater)', 12, '1,800 gp', 'The potion can be any level, and the frequency is twice per day.')]),
+    + _vt([('Everfull Potion Patch', 6, '200 gp', '<span class="muted">Base version</span>'),
+           ('Everfull Potion Patch (Greater)', 12, '1,800 gp', 'The potion can be any level, and the frequency is twice per day.')]),
     """
-Reusable Potion Patch keeps the one-action, hands-free potion that makes the ordinary patch so useful to Cyrus, without
+Everfull Potion Patch keeps the one-action, hands-free potion that makes the ordinary patch so useful to Cyrus, without
 the cost of a new patch for every potion. He fills it before a fight and drinks it with both hands still on Aspera, and
 he can fill it again once he has used it, though it works only once a day, twice in the greater version. A Retrieval
 Belt can bring out any item rather than only a potion, but drinking from it costs a regrip and an extra action, so the
