@@ -227,9 +227,14 @@ STAVE = [
     ('Level 8', 'Rank 3', ['Time Jump', 'Slow', 'Illusory Disguise'], 'One-action repositioning, Fortitude control, and a disguise that can copy a specific person.'),
     ('Level 10', 'Rank 4', ['Wall of Mirrors', 'Vision of Death'], 'A wall and a Will attack.'),
     ('Level 12', 'Rank 5', ['Space Fold Gate', 'Synesthesia'], 'Synesthesia is occult and castable from the stave once he has the dedication at 9.'),
+    ('Level 14', 'Rank 4', ['Clairvoyance'], 'Scouting before a fight.'),
     ('Level 14', 'Rank 6', ['Cast into Time', 'Mislead'], 'Temporal damage and a decoy.'),
-    ('Level 16', 'Rank 4', ['Clairvoyance'], 'Scouting before a fight.'),
+    ('Level 16', 'Rank 5', ['Inevitable Disaster'], 'Occult. 55 damage with a basic Fortitude save, which lands 1d4 rounds later wherever the target is.'),
     ('Level 16', 'Rank 7', ['Haste', 'True Target'], 'Haste at rank 7 targets six creatures, which covers the whole party for 7 charges.'),
+    ('Level 18', 'Rank 6', ['Word of Revision'], 'A reaction that lets a creature reroll a failed save, or keeps it at 1 Hit Point instead of 0.'),
+    ('Level 18', 'Rank 8', ['Disappearance', 'Quandary'], 'Invisibility to every precise sense, and a puzzle prison with no save when it lands.'),
+    ('Level 20', 'Rank 7', ['Spell Riposte'], 'A reaction that turns a spell aimed at Cyrus back on its caster.'),
+    ('Level 20', 'Rank 9', ['Bilocation', 'Heroism'], 'A second body he can act from, and an occult +3 bonus to attack rolls, saves, Perception and skill checks for 10 minutes.'),
 ]
 GIFTS = [('Repository of Knowledge', 'First minor gift', 'Mind'), ('Sands of the Hourglass', 'Second minor gift, relic level 5+', 'Time'),
          ('Precognition', 'First major gift, 9+', 'Time'), ('Temporal Pulse', 'Second major gift, 13+', 'Time'),
@@ -306,7 +311,7 @@ def aspera_page():
 {rules_box(3256, "Relic gifts")}
 {gifts}
 <h2 id="a-stave">The fused stave</h2>
-<p class="prose">With <a href="#feats">Fused Staff</a> at 8, the stave's spells are cast from Aspera itself. Cyrus prepares it each day for charges equal to his highest slot rank, and can spend a slot to add that slot's rank in charges. With one or two fights a day, the charges cover both fights. The spell list below is the bespoke plan, built around time, the mind and illusion. Each spell is cast at the rank listed and costs that many charges, so Haste and Illusory Disguise are their heightened versions.</p>
+<p class="prose">With <a href="#feats">Fused Staff</a> at 8, the stave's spells are cast from Aspera itself. Cyrus prepares it each day for charges equal to his highest slot rank, and can spend a slot to add that slot's rank in charges. With one or two fights a day, the charges cover both fights. The spell list below is the bespoke plan, built around time, the mind and illusion. Each spell is cast at the rank listed and costs that many charges, so Haste, Illusory Disguise and Heroism are their heightened versions.</p>
 {stave}
 {rules_box(3211, "Staves")}
 <h2 id="a-runes">Property runes</h2>
