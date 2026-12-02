@@ -106,11 +106,11 @@ function migrate(c) {
     }
     c.mig = 4;
   }
-  if (c.mig < 5) {
+  if (c.mig < 6) {
     // Aspera's stave list now runs to level 20
     const st = c.spells.entries.find(e => e.id === 'staff-aspera');
     if (st) st.staff = asperaStave().staff;
-    c.mig = 5;
+    c.mig = 6;
   }
   return c;
 }
