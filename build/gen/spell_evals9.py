@@ -900,7 +900,7 @@ w('Banishment', """Banishment removes a creature that does not belong on this pl
 
 w('Space Fold Gate', """Space Fold Gate is a good way to move the whole group at once, in a fight as well as in exploration. It opens a passage between two squares up to 200 feet apart, and allies who act with Cyrus can go through in the same turn, before any enemy can use the gate or block it. That puts several of them beside a distant enemy, or takes them out of a bad position together.
 
-It costs him all three actions and then one action each round to keep it open. Enemies can use it for as long as it stays open, and moving through it still provokes reactions. Outside a fight it crosses chasms and reaches distant objectives, and a scroll can hold it for that purpose.""")
+It costs him all three actions to cast. It then stays open until the end of his next turn at no further cost, and if he wants it for longer he spends one action on that turn and on each turn after it, for up to a minute. Enemies can use it for as long as it stays open, and moving through it still provokes reactions. Outside a fight it crosses chasms and reaches distant objectives, and a scroll can hold it for that purpose.""")
 E['Space Fold Gate'] = (E['Space Fold Gate'][0], 'B' + E['Space Fold Gate'][1][1:], E['Space Fold Gate'][2])
 
 w('Magic Passage', """Magic Passage opens a tunnel through ten feet of wall for an hour. It bypasses doors, guards and traps altogether, which is extremely useful to a group that plans its way in, and it is best carried as a scroll.""")
