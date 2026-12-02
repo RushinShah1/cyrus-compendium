@@ -62,8 +62,7 @@ function blank(name) {
 // bring characters saved by earlier versions up to date
 const STAVE = [['time-sense', 0, 8], ['figment', 0, 8], ['sure-strike', 1, 8], ['befuddle', 1, 8], ['illusory-object', 1, 8], ['loose-times-arrow', 2, 8], ['invisibility', 2, 8],
   ['embed-message', 2, 8], ['time-jump', 3, 8], ['slow', 3, 8], ['illusory-disguise', 3, 8], ['wall-of-mirrors', 4, 10], ['vision-of-death', 4, 10], ['space-fold-gate', 5, 12],
-  ['synesthesia', 5, 12], ['clairvoyance', 4, 14], ['cast-into-time', 6, 14], ['mislead', 6, 14],
-  ['rewinding-step', 5, 16], ['haste', 7, 16], ['true-target', 7, 16], ['word-of-revision', 6, 18], ['contingency', 7, 20]];
+  ['synesthesia', 5, 12], ['cast-into-time', 6, 14], ['mislead', 6, 14], ['clairvoyance', 4, 16], ['haste', 7, 16], ['true-target', 7, 16]];
 const ASPERA_RELIC = {relic: true, aspects: ['Time', 'Mind'], page: 'aspera',
   desc: "Cyrus's relic polearm. Reach 10 feet, including two squares diagonally.",
   abil: [{n: 'Shadow Synthesis', text: "Aspera counts as leaving a hand free for Laughing Shadow's extra damage against off-guard targets while you hold it in both hands."}],
@@ -106,11 +105,11 @@ function migrate(c) {
     }
     c.mig = 4;
   }
-  if (c.mig < 6) {
-    // Aspera's stave list now runs to level 20
+  if (c.mig < 7) {
+    // restore Aspera's stave list in saved sheets
     const st = c.spells.entries.find(e => e.id === 'staff-aspera');
     if (st) st.staff = asperaStave().staff;
-    c.mig = 6;
+    c.mig = 7;
   }
   return c;
 }
