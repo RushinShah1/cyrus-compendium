@@ -987,7 +987,7 @@ action buys protection against several spells. The greater version's reaction ca
 failed save has already been rolled, and the major version's +2 to saves matches what a steel shield gives a Sparkling
 Targe magus.""".split()),
     custom={'name': 'Spellguard Insignia', 'url': '#items', 'source': 'homebrew', 'level': 'Item 8+', 'action': None, 'action_text': '',
-            'traits': [('Homebrew', '#items'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
+            'traits': [('Homebrew', '#items'), ('Rare', 'https://2e.aonprd.com/Traits.aspx?ID=683'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
             'fields': [('Usage', 'worn'), ('Bulk', '—')], 'traditions': [], 'book': 'Homebrew item', 'body': _SG_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
 
 
@@ -1019,17 +1019,19 @@ he can fill it again once he has used it, though it works only once a day, twice
 Belt can bring out any item rather than only a potion, but drinking from it costs a regrip and an extra action, so the
 patch remains the faster choice for the one potion he expects to need.""")
 
-_hb('Familiar Figurine', '000323', 'A', 'Item 4+', ['Invested', 'Magical'], [('Usage', 'worn'), ('Bulk', '—')],
-    "<p>This palm-sized figurine of smoky glass shows a small creature in fine detail and hangs from a cord. When its owner calls on it, the glass softens and the creature steps out of it, alive and loyal.</p>"
-    "<p>While the figurine is invested, you have a familiar formed from it, following the normal rules for familiars. It's a Tiny creature in the shape the figurine shows. During your daily preparations, you choose two familiar or master abilities for it. You can have only one familiar; if you gain another from a different source, the figurine's abilities don't add to it.</p>"
-    f"<p><strong>Activate—Return to Glass</strong> {_ONE} (concentrate); <strong>Effect</strong> Your familiar, if it's within 30 feet of you, becomes the figurine again on its cord. As a figurine it's an object and can't act or be harmed as a creature.</p>"
-    f"<p><strong>Activate—Awaken</strong> {_ONE} (concentrate); <strong>Effect</strong> The figurine becomes your familiar in an unoccupied space adjacent to you.</p>"
-    "<p>If your familiar dies, it becomes the figurine again, cracked through, and can't be awakened until a week has passed.</p>"
-    + _vt([('Familiar Figurine', 4, '90 gp', '<span class="muted">Base version</span>'),
-           ('Familiar Figurine (Greater)', 9, '650 gp', 'You choose four familiar or master abilities each day instead of two.')]),
+_hb("Smudge's Ink Bottle", '000323', 'A', 'Item 4+', ['Unique', 'Invested', 'Magical'], [('Usage', 'worn on a belt'), ('Bulk', '—')],
+    "<p>This squat octagonal ink bottle hangs from a belt, stoppered with a brass cap etched with its owner's sigil. Inside lives Smudge, a mouse-sized drakeling of animated, enchanted ink with smooth, glassy skin and fins like quill tips, whose colour shifts with its mood.</p>"
+    "<p>While the bottle is invested, Smudge is your familiar, following the normal rules for familiars. During your daily preparations, you choose two familiar or master abilities for it.</p>"
+    f"<p><strong>Activate—Return to the Bottle</strong> {_ONE} (concentrate); <strong>Effect</strong> Smudge, if it's within 30 feet of you, flows back into the bottle. While inside, it can't act and can't be targeted or harmed.</p>"
+    f"<p><strong>Activate—Unstopper</strong> {_ONE} (concentrate); <strong>Effect</strong> The cap lifts on its own and Smudge flows out into an unoccupied space adjacent to you.</p>"
+    "<p>If Smudge is reduced to 0 Hit Points, it collapses into a pool of shimmering ink. The ink flows back into the bottle on its own if the bottle is within 30 feet; otherwise you can collect it into the bottle with an Interact action while adjacent to it. Smudge then reforms inside the bottle and can't come out until 24 hours have passed. If the bottle is destroyed, Smudge pools on the nearest word you've written and waits there until you place it in a new bottle during your daily preparations.</p>"
+    "<p><strong>Special</strong> If you gain a familiar from the Witch Dedication or the witch class, or as a wizard with the improved familiar attunement arcane thesis, that familiar is Smudge, and the bottle gives it two additional familiar or master abilities each day.</p>"
+    + _vt([("Smudge's Ink Bottle", 4, '90 gp', '<span class="muted">Base version</span>'),
+           ("Smudge's Ink Bottle (Greater)", 9, '650 gp', 'You choose four familiar or master abilities each day instead of two, and the Special ability gives four additional abilities instead of two. Smudge reforms after 1 hour instead of 24 hours.')]),
     """
-Familiar Figurine gives Cyrus a familiar without spending a feat, which leaves Multitalented free for a dedication that
-adds something else. In the greater version, four abilities a day allow Familiar Focus to restore a Focus Point once a
-day and, from level 7, Spell Battery to add a spell slot three ranks below his highest, with the rest free for scouting
-abilities such as Flier. Turning it back into glass keeps it out of area spells and lets it travel safely. If he takes
-the Witch Dedication, that already gives him a familiar, and the figurine adds nothing.""")
+Smudge's Ink Bottle gives Cyrus a familiar without spending a feat, which leaves Multitalented free for a dedication
+that adds something else. In the greater version, four abilities a day allow Familiar Focus to restore a Focus Point
+once a day and, from level 7, Spell Battery to add a spell slot three ranks below his highest, with the rest free for
+abilities such as Flier for scouting. With the Witch Dedication, Smudge becomes his witch familiar and the bottle adds to
+its abilities instead of duplicating them. Returning Smudge to the bottle keeps it out of area spells, and if it falls
+it reforms in the bottle the next day, or within an hour with the greater version.""")
