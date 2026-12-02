@@ -1074,5 +1074,5 @@ Spun Cloud is exhaled as a 20-foot burst within 60 feet that lasts a minute, wit
 The white cloud, at 7 gold pieces, gives everyone who starts a turn inside it a +10-foot item bonus to Speed for that
 turn, so for one action it speeds up Cyrus and every ally fighting in the area. The red cloud, at level 8, makes
 creatures inside it frightened 2 on a failed Will save, which is strong control in a crowded fight, and the black and
-blue clouds give concealment or resistance to electricity. Exhaling it needs no hand, which suits a fighter who keeps
-both hands on Aspera.""")
+blue clouds give concealment or resistance to electricity. It has to be held to use, so like other held consumables
+it costs a regrip in a fight, and it is best used just before one.""")
