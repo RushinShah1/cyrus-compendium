@@ -153,7 +153,9 @@ class Engine {
         if (r.spd) o.spd = Math.min(0, r.spd + 5);
       }
     }
-    // orichalcum armour: a fourth property rune and +1 circumstance bonus to initiative while worn
+    // a fourth property rune at +3: orichalcum weapons and armour, and high-grade djezet armour
+    if ((r.t === 'weapon' && m.type === 'orichalcum') || (r.t === 'armor' && m.type === 'djezet' && m.grade === 'high')) o.propMax = 4;
+    // orichalcum armour: also +1 circumstance bonus to initiative while worn
     if (r.t === 'armor' && m.type === 'orichalcum') {
       o.propMax = 4;
       o.rules = (r.rules || []).concat([{key: 'FlatModifier', selector: 'initiative', type: 'circumstance', value: 1, label: 'Orichalcum armour'}]);

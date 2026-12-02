@@ -1442,7 +1442,7 @@ function runesPanel(id) {
     }
   }
   const capNote = M.type && M.grade && M.grade !== 'high' ? ` ${GRADE_NAMES[M.grade]} precious items hold runes up to level ${RUNE_CAP[M.grade]}.` : '';
-  box.innerHTML = html + `<p class="small muted">Property rune slots equal the potency rune's value${r.propMax === 4 ? ', and orichalcum armour holds a fourth at +3' : ''}. Change the potency rune and save to get more slots.${capNote}</p><button type="button" class="chip" data-save="1">Save</button>`;
+  box.innerHTML = html + `<p class="small muted">Property rune slots equal the potency rune's value${r.propMax === 4 ? ', and this material holds a fourth at +3' : ''}. Change the potency rune and save to get more slots.${capNote}</p><button type="button" class="chip" data-save="1">Save</button>`;
   box.addEventListener('change', e => {
     if (e.target.dataset.mat !== 'type') return;
     const t = e.target.value, gs = box.querySelector('select[data-mat="grade"]');
