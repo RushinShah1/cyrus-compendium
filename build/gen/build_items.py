@@ -227,12 +227,9 @@ STAVE = [
     ('Level 8', 'Rank 3', ['Time Jump', 'Slow', 'Illusory Disguise'], 'One-action repositioning, Fortitude control, and a disguise that can copy a specific person.'),
     ('Level 10', 'Rank 4', ['Wall of Mirrors', 'Vision of Death'], 'A wall and a Will attack.'),
     ('Level 12', 'Rank 5', ['Space Fold Gate', 'Synesthesia'], 'Synesthesia is occult and castable from the stave once he has the dedication at 9.'),
-    ('Level 14', 'Rank 4', ['Clairvoyance'], 'Scouting before a fight.'),
     ('Level 14', 'Rank 6', ['Cast into Time', 'Mislead'], 'Temporal damage and a decoy.'),
-    ('Level 16', 'Rank 5', ['Rewinding Step'], 'Cast before a fight; Sustaining it later returns him to that spot from up to 500 feet away.'),
+    ('Level 16', 'Rank 4', ['Clairvoyance'], 'Scouting before a fight.'),
     ('Level 16', 'Rank 7', ['Haste', 'True Target'], 'Haste at rank 7 targets six creatures, which covers the whole party for 7 charges.'),
-    ('Level 18', 'Rank 6', ['Word of Revision'], 'A reaction that lets a creature reroll a failed save, or keeps it at 1 Hit Point instead of 0.'),
-    ('Level 20', 'Rank 7', ['Contingency'], 'Cast after daily preparations with a spell of rank 4 or lower on himself, which then takes effect as a reaction to a trigger he sets.'),
 ]
 GIFTS = [('Repository of Knowledge', 'First minor gift', 'Mind'), ('Sands of the Hourglass', 'Second minor gift, relic level 5+', 'Time'),
          ('Precognition', 'First major gift, 9+', 'Time'), ('Temporal Pulse', 'Second major gift, 13+', 'Time'),
