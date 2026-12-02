@@ -993,7 +993,7 @@ Targe magus.""".split()),
 
 def _hb(n, r, g, level, traits, fields, body, ev):
     tr = [('Homebrew', '#items')] + [(t, 'https://2e.aonprd.com/Traits.aspx?Name=' + t) for t in traits]
-    I[n] = dict(r=r, g=g, cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev=' '.join(ev.split()),
+    I[n] = dict(r=r, g=g, cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev='\n\n'.join(' '.join(q.split()) for q in ev.strip().split('\n\n')),
                 custom={'name': n, 'url': '#items', 'source': 'homebrew', 'level': level, 'action': None, 'action_text': '',
                         'traits': tr, 'fields': fields, 'traditions': [], 'book': 'Homebrew item', 'body': body,
                         'heightened': '', 'remaster': True, 'kind': 'item'})
@@ -1030,12 +1030,15 @@ _hb("Smudge's Ink Bottle", '000323', 'A', 'Item 4+', ['Unique', 'Invested', 'Mag
     + _vt([("Smudge's Ink Bottle", 4, '90 gp', '<span class="muted">Base version</span>'),
            ("Smudge's Ink Bottle (Greater)", 9, '650 gp', 'You choose four familiar or master abilities each day instead of two, and the Special ability gives four additional abilities instead of two. Smudge reforms after 1 hour instead of 24 hours.')]),
     """
-Smudge's Ink Bottle gives Cyrus a familiar without spending a feat, which leaves Multitalented free for a dedication
-that adds something else. In the greater version, four abilities a day allow Familiar Focus to restore a Focus Point
-once a day and, from level 7, Spell Battery to add a spell slot three ranks below his highest, with the rest free for
-abilities such as Flier for scouting. With the Witch Dedication, Smudge becomes his witch familiar and the bottle adds to
-its abilities instead of duplicating them. Returning Smudge to the bottle keeps it out of area spells, and if it falls
-it reforms in the bottle the next day, or within an hour with the greater version.""")
+Smudge's Ink Bottle gives Cyrus a familiar that grows with him, and from level 9 it is one of the strongest items he carries, because it turns his Witch Dedication familiar into a source of spell slots and combat actions. The base bottle's two abilities a day suit exploration and research at first: Flier and Share Senses for scouting, or Skilled (Arcana) and Second Opinion for an automatic Aid on his Arcana checks to Recall Knowledge. From level 7, Spell Battery adds a spell slot three ranks below his highest, which serves his broad spellcasting better than any other ability.
+
+With the Witch Dedication, the bottle adds two abilities to the two that the familiar already has, or four with the greater version. Once Smudge has four or more abilities, it can take on the form of a specific familiar, a choice that is permanent once made.
+
+Among the four-ability specific familiars, the Mockingfey and the Golden Ermine stand out as having particularly useful abilities. The Mockingfey has Independent, allowing it to take one action each round even when it isn't commanded, which it can use to Gibe an enemy within 60 feet, making that enemy off-guard on a failed Will save. The Golden Ermine can instead, once a day, use Twinkle Tail as one of its two actions when commanded, leaving it another action that turn, to give a willing target within 30 feet a boon. The boon is a fortune effect that lets the target roll any attack roll or saving throw of their choice in the next minute twice and keep the higher result, with no further action or reaction cost.
+
+Among the five- and six-ability specific familiars, the standout is the Fey Dragonet. It fits Smudge's flavour and appearance most closely, and it provides the single strongest combat option of any specific familiar with its two-action Euphoric Breath, which it can use when commanded with one of Cyrus's actions. Euphoric Breath can be used once per hour and affects a 10-foot cone, which can be placed by Smudge riding on Cyrus's shoulder, and targets in the area that fail a Fortitude save are stupefied 2 and slowed 1 for 1d4 rounds. This is a potent effect to use as a third action, effectively once per combat. One small drawback is the poison trait on the breath, meaning some enemies may be immune to it, at higher levels or among some creature families.
+
+While riding with Cyrus or in the bottle, Smudge moves with him and doesn't disrupt his teleportation, so it keeps up with Dimensional Assault. Riding in his space also puts it inside any area aimed at him, so Return to the Bottle is worth its action on turns when such an effect is likely, and if Smudge falls it reforms the next day, or within an hour with the greater version.""")
 
 
 # ───────── Speed survey ─────────
