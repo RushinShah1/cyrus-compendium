@@ -898,7 +898,10 @@ Cyrus casts it without a Strike before the two sides meet, because Expansive Spe
 
 w('Banishment', """Banishment removes a creature that does not belong on this plane, completely, if it fails its save. Against summoned and extraplanar enemies it can end a fight in one casting. It does nothing to creatures native to the plane and has the incapacitation trait, so it belongs on a scroll kept for the day such enemies appear.""")
 
-w('Space Fold Gate', """Space Fold Gate opens a passage between two points that the whole group can use for a minute. It crosses chasms and reaches distant objectives at the price of a full turn and an action each round, which makes it a spell for exploration that a scroll can hold.""")
+w('Space Fold Gate', """Space Fold Gate is a good way to move the whole group at once, in a fight as well as in exploration. It opens a passage between two squares up to 200 feet apart, and allies who act with Cyrus can go through in the same turn, before any enemy can use the gate or block it. That puts several of them beside a distant enemy, or takes them out of a bad position together.
+
+It costs him all three actions and then one action each round to keep it open. Enemies can use it for as long as it stays open, and moving through it still provokes reactions. Outside a fight it crosses chasms and reaches distant objectives, and a scroll can hold it for that purpose.""")
+E['Space Fold Gate'] = (E['Space Fold Gate'][0], 'B' + E['Space Fold Gate'][1][1:], E['Space Fold Gate'][2])
 
 w('Magic Passage', """Magic Passage opens a tunnel through ten feet of wall for an hour. It bypasses doors, guards and traps altogether, which is extremely useful to a group that plans its way in, and it is best carried as a scroll.""")
 
@@ -1063,7 +1066,10 @@ w('Petrify', """Petrify slows its target on a successful save and may remove it 
 
 The later saves have the incapacitation trait, so a strong enemy is unlikely to be turned to stone, and Slow provides the same dependable effect from rank 3. Petrify suits a fight against several enemies of his own level, one of which might well be removed permanently.""")
 
-w('Cast into Time', """Cast into Time is a short cone of mental and bludgeoning damage against Fortitude that sickens whatever fails. Its damage is below that of the better spells at this rank, the cone seldom contains more than two enemies, and the creatures it removes return before they would next have acted. Vitrifying Blast and Vampiric Exsanguination are stronger cones.""")
+w('Cast into Time', """Cast into Time is a good positioning spell that also deals moderate damage. Every creature in its short cone that does not critically succeed at a Fortitude save vanishes until the end of Cyrus's turn. For the rest of that turn he and any allies acting with him can move past where those creatures stood without provoking their reactions, reach the enemies behind them, and take up positions around the spaces the creatures return to.
+
+The creatures cannot be attacked while they are gone. The mental and bludgeoning damage they take on returning is below that of the better spells at this rank, and Vitrifying Blast and Vampiric Exsanguination are stronger cones for damage. A creature that fails the save also returns sickened.""")
+E['Cast into Time'] = (E['Cast into Time'][0], 'B' + E['Cast into Time'][1][1:], E['Cast into Time'][2])
 
 w('Unexpected Transposition', """Unexpected Transposition is a reaction that puts someone else in the path of an attack aimed at Cyrus. If he exchanges places with an enemy, that enemy's ally strikes it instead, and if he exchanges with a sturdy friend, he is spared a hit he could not afford.
 
