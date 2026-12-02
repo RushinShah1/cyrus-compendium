@@ -1035,3 +1035,44 @@ once a day and, from level 7, Spell Battery to add a spell slot three ranks belo
 abilities such as Flier for scouting. With the Witch Dedication, Smudge becomes his witch familiar and the bottle adds to
 its abilities instead of duplicating them. Returning Smudge to the bottle keeps it out of area spells, and if it falls
 it reforms in the bottle the next day, or within an hour with the greater version.""")
+
+
+# ───────── Speed survey ─────────
+_iw('Energy Robe', '010400', 'B', 'Worn item', 'Invested', None, 'Levels 7+', """
+Energy Robe in its fire version gives Cyrus resistance 5 to fire at all times and, once a day, a +30-foot status bonus to
+Speed for a minute. That is the effect of Fleet Step without spending a slot, and it takes him to 65 feet with the Shawl
+of Seasons, or 70 with a cinched Vaultbreaker's Harness. The bonus is a status bonus, so for that minute it replaces
+Tailwind's rather than adding to it. The activation takes two actions and uses Interact, so it is best used just before
+a fight he can see coming, or on a turn where crossing the battlefield matters more than attacking. The other versions
+give resistance to cold, acid or electricity with a movement effect of their own, and are worth it only where that
+element dominates.""")
+
+_iw('Bracers of Devotion', '000000', 'D', 'Worn item', 'Invested', None, 'Levels 11+', """
+Bracers of Devotion improve a champion's divine ally whenever a devotion spell is cast, and one of those benefits raises
+a mount's Speed. They work only with a champion's divine ally and devotion spells, so they do nothing for Cyrus.""")
+
+_iw('Jerkin of Liberation', '010300', 'D', 'Worn item', 'Armour', None, 'Levels 17+', """
+Jerkin of Liberation is a suit of +2 greater resilient studded leather that gives a +15-foot item bonus to Speed and
+protects against penalties to Speed and incapacitation effects. As light armour it gives Cyrus about 2 less Armour Class
+than his Lattice Armor, and its runes are fixed at a level he will have passed by 17, so the Speed is not worth the
+defence it costs him.""")
+
+_cn('Egg Cream Fizz', '000200', 'C', 'Movement', """
+Egg Cream Fizz is an elixir that gives a +5-foot item bonus to Speed for 10 minutes, with a small extra effect chosen
+when it is made, such as Stepping into difficult terrain with the vanilla syrup. Before Cyrus has the Shawl of Seasons
+it does the same job for a single fight at 27 gold pieces, and once he has the Shawl it adds nothing, because both
+bonuses are item bonuses.""")
+
+_cn('Applereed Mutagen', '010300', 'C', 'Movement', """
+Applereed Mutagen gives a status bonus to Speed, +10 feet in the lesser version, and makes Cyrus one size larger for its
+duration, at the cost of a -1 penalty to Armour Class and a -2 penalty to Reflex saves. Its Speed bonus is a status
+bonus, so it does not add to Tailwind, and the penalties fall on the defences he most needs to protect. It is worth
+having only when Tailwind is not available and a burst of movement matters more than his defence.""")
+
+_cn('Spun Cloud', '021200', 'B', 'Movement', """
+Spun Cloud is exhaled as a 20-foot burst within 60 feet that lasts a minute, with an effect that depends on its colour.
+The white cloud, at 7 gold pieces, gives everyone who starts a turn inside it a +10-foot item bonus to Speed for that
+turn, so for one action it speeds up Cyrus and every ally fighting in the area. The red cloud, at level 8, makes
+creatures inside it frightened 2 on a failed Will save, which is strong control in a crowded fight, and the black and
+blue clouds give concealment or resistance to electricity. Exhaling it needs no hand, which suits a fighter who keeps
+both hands on Aspera.""")
