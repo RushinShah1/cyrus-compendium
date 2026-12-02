@@ -181,7 +181,7 @@ i('Nightmare', '310002', 'C', 'Weapon rune', 'Weapon property', None, 'Levels 9+
 i('Spell Reservoir', '300200', 'C', 'Weapon rune', 'Weapon property', None, 'Levels 13+',
   "Spell Reservoir stores one spell of rank 3 or lower, cast into the weapon over a minute, and releases it with a Strike for two actions; save spells use a fixed DC 30. In practice it gives Cyrus one extra Spellstrike-like attack per fight, such as a stored Slow, without spending his Spellstrike charge. It costs a property slot that Fearsome, Astral and Frost use every round, so it only fits if one of those is not needed.")
 i('Quickstrike', '400300', 'C', 'Weapon rune', 'Weapon property', None, 'Levels 16+',
-  "Quickstrike makes Cyrus permanently quickened, but the extra action can only be a Strike with Aspera. After a Spellstrike that Strike is at a −10 penalty, so it rarely hits. Hasted Assault at 14 already makes him quickened with an action usable for Stride or Strike, and quickened conditions don't add extra actions together, so the rune adds nothing on the turns he uses Hasted Assault.")
+  "Quickstrike makes Cyrus permanently quickened, but the extra action can only be a Strike with Aspera. After a Spellstrike that Strike is at a −8 penalty, so it rarely hits. Hasted Assault at 14 already makes him quickened with an action usable for Stride or Strike, and quickened conditions don't add extra actions together, so the rune adds nothing on the turns he uses Hasted Assault.")
 i('Vorpal', '400001', 'C', 'Weapon rune', 'Weapon property', None, 'Levels 17+',
   "Vorpal can decapitate a creature with a head on a natural 20 that critically hits and deals slashing damage, with a Fortitude save. It is an incapacitation effect, so it almost never works on the powerful enemies that matter at that level, and natural 20s are too rare to plan around.")
 i('Bane', '300001', 'C', 'Weapon rune', 'Weapon property', (4, 'Situational'), 'Levels 4+',
@@ -989,3 +989,47 @@ Targe magus.""".split()),
     custom={'name': 'Spellguard Insignia', 'url': '#items', 'source': 'homebrew', 'level': 'Item 8+', 'action': None, 'action_text': '',
             'traits': [('Homebrew', '#items'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
             'fields': [('Usage', 'worn'), ('Bulk', '—')], 'traditions': [], 'book': 'Homebrew item', 'body': _SG_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
+
+
+def _hb(n, r, g, level, traits, fields, body, ev):
+    tr = [('Homebrew', '#items')] + [(t, 'https://2e.aonprd.com/Traits.aspx?Name=' + t) for t in traits]
+    I[n] = dict(r=r, g=g, cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev=' '.join(ev.split()),
+                custom={'name': n, 'url': '#items', 'source': 'homebrew', 'level': level, 'action': None, 'action_text': '',
+                        'traits': tr, 'fields': fields, 'traditions': [], 'book': 'Homebrew item', 'body': body,
+                        'heightened': '', 'remaster': True, 'kind': 'item'})
+
+
+def _vt(rows):
+    return ('<div class="tw"><table class="tbl vt"><thead><tr><th>Version</th><th class="num">Level</th><th class="num">Price</th><th>Changes</th></tr></thead><tbody>'
+            + ''.join(f'<tr><td><b>{a}</b></td><td class="num">{b}</td><td class="num">{c}</td><td>{d}</td></tr>' for a, b, c, d in rows) + '</tbody></table></div>')
+
+
+_ONE = '<span class="pf" title="One action" aria-label="One action">1</span>'
+
+_hb('Reusable Potion Patch', '000503', 'A', 'Item 6+', ['Invested', 'Magical'], [('Usage', 'worn'), ('Bulk', '—')],
+    "<p>This oiled leather pad has a small resealing pocket that holds a single potion against the skin. Filling the patch and affixing it is a 1-minute activity that takes two hands and has the manipulate trait. The potion must be 10th level or lower.</p>"
+    f"<p><strong>Activate</strong> {_ONE} (concentrate); <strong>Frequency</strong> once per day; <strong>Effect</strong> The potion in the patch affects you without you needing to hold it.</p>"
+    "<p>Unlike an ordinary <em>potion patch</em>, this patch isn't used up when activated, and you can fill it again, though you can't activate it again until the next day. A potion left in the patch loses its magic at your next daily preparations. Only one potion patch of any kind works on you at a time; affixing another negates the magic of the first.</p>"
+    + _vt([('Reusable Potion Patch', 6, '200 gp', '<span class="muted">Base version</span>'),
+           ('Reusable Potion Patch (Greater)', 12, '1,800 gp', 'The potion can be any level, and the frequency is twice per day.')]),
+    """
+Reusable Potion Patch keeps the one-action, hands-free potion that makes the ordinary patch so useful to Cyrus, without
+the cost of a new patch for every potion. He fills it before a fight and drinks it with both hands still on Aspera, and
+he can fill it again once he has used it, though it works only once a day, twice in the greater version. A Retrieval
+Belt can bring out any item rather than only a potion, but drinking from it costs a regrip and an extra action, so the
+patch remains the faster choice for the one potion he expects to need.""")
+
+_hb('Familiar Figurine', '000323', 'A', 'Item 4+', ['Invested', 'Magical'], [('Usage', 'worn'), ('Bulk', '—')],
+    "<p>This palm-sized figurine of smoky glass shows a small creature in fine detail and hangs from a cord. When its owner calls on it, the glass softens and the creature steps out of it, alive and loyal.</p>"
+    "<p>While the figurine is invested, you have a familiar formed from it, following the normal rules for familiars. It's a Tiny creature in the shape the figurine shows. During your daily preparations, you choose two familiar or master abilities for it. You can have only one familiar; if you gain another from a different source, the figurine's abilities don't add to it.</p>"
+    f"<p><strong>Activate—Return to Glass</strong> {_ONE} (concentrate); <strong>Effect</strong> Your familiar, if it's within 30 feet of you, becomes the figurine again on its cord. As a figurine it's an object and can't act or be harmed as a creature.</p>"
+    f"<p><strong>Activate—Awaken</strong> {_ONE} (concentrate); <strong>Effect</strong> The figurine becomes your familiar in an unoccupied space adjacent to you.</p>"
+    "<p>If your familiar dies, it becomes the figurine again, cracked through, and can't be awakened until a week has passed.</p>"
+    + _vt([('Familiar Figurine', 4, '90 gp', '<span class="muted">Base version</span>'),
+           ('Familiar Figurine (Greater)', 9, '650 gp', 'You choose four familiar or master abilities each day instead of two.')]),
+    """
+Familiar Figurine gives Cyrus a familiar without spending a feat, which leaves Multitalented free for a dedication that
+adds something else. In the greater version, four abilities a day allow Familiar Focus to restore a Focus Point once a
+day and, from level 7, Spell Battery to add a spell slot three ranks below his highest, with the rest free for scouting
+abilities such as Flier. Turning it back into glass keeps it out of area spells and lets it travel safely. If he takes
+the Witch Dedication, that already gives him a familiar, and the figurine adds nothing.""")

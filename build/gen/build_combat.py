@@ -61,7 +61,7 @@ SITUATIONS = [
          "Against a new creature, Analysis is a recharge with a Recall Knowledge check attached, so it is always better than the plain Recharge action."),
         ('Recharge, then Spellstrike', 1, [('1', 'Recharge Spellstrike'), ('2', 'Spellstrike', 'MAP 0')],
          "Only once Analysis has been used on this creature today and no Focus Point is worth spending. It costs the whole turn, so it only works when he doesn't need to move."),
-        ('Off-Spellstrike', 7, [('1', 'Improvise Strategy'), ('1', 'Trip', 'MAP 0'), ('1', 'Dimensional Assault', 'Strike at MAP −5')],
+        ('Off-Spellstrike', 7, [('1', 'Improvise Strategy'), ('1', 'Trip', 'MAP 0'), ('1', 'Dimensional Assault', 'Strike at MAP −4')],
          "Clumsy 1 from Improvise Strategy lowers the target's Reflex DC for the Trip. Dimensional Assault then moves Cyrus to the best flanking square, Strikes the prone target and recharges Spellstrike, so the next turn opens with a full-accuracy Spellstrike."),
         ('Running Recharge, then Spellstrike', 4, [('1', 'Running Recharge', 'recharges'), ('2', 'Spellstrike', 'MAP 0')],
          "Running Recharge recharges Spellstrike and moves him up to half his Speed, or a Step, in one action, so he can reach a flanking square and Spellstrike without spending a Focus Point. Use it once Analysis has been spent on this creature and he needs to move; if the target is already in reach and flanked, Force Fang adds damage for the same action."),
@@ -89,7 +89,7 @@ SITUATIONS = [
          "Living Thunderbolt the turn before a Sprinting Spellstrike lets him fly the path, and every creature he passes through also takes its electricity damage."),
         ('Quickened Spellstrike', 5, [('q', 'Stride', 'quickened'), ('2', 'Spellstrike', 'MAP 0'), ('1', 'Analysis or Arcane Cascade')],
          "With Haste or Hasted Assault, the extra action moves him to the flanking square, so he can Spellstrike and still use his last action. That is Analysis against a new creature, or from 16 re-entering Arcane Cascade to refresh Arcane Shroud: with Invisibility, attacks against him need a DC 11 flat check until his next hostile action. Open the following turn with the plain Recharge, which isn't hostile, so the next Spellstrike is made while hidden against an off-guard target."),
-        ('Quickened Off-Spellstrike', 7, [('q', 'Stride', 'quickened'), ('1', 'Improvise Strategy'), ('1', 'Trip', 'MAP 0'), ('1', 'Dimensional Assault', 'Strike at MAP −5')],
+        ('Quickened Off-Spellstrike', 7, [('q', 'Stride', 'quickened'), ('1', 'Improvise Strategy'), ('1', 'Trip', 'MAP 0'), ('1', 'Dimensional Assault', 'Strike at MAP −4')],
          "The Off-Spellstrike turn with the quickened Stride used to close distance first, so it works even when the target starts out of reach."),
     ]),
 ]
@@ -107,7 +107,7 @@ def turns():
 
 # ───────────── action cards ─────────────
 A = {
-    'Trip': ('324302', 'S', "Trip is Cyrus's main setup action. Aspera's trip trait means he can use it with both hands on the weapon, and at 10 feet of reach he can trip an enemy that cannot reach him. A prone target is off-guard, which turns on Laughing Shadow's extra damage and helps every melee ally, takes a –2 penalty to its own attacks, and has to spend an action to Stand, which provokes Reactive Strike from level 6. Its cost is the multiple attack penalty: a Spellstrike after a Trip is at −5. It also stops working on creatures more than one size larger until Titan Wrestler at 12. With master Athletics from level 7, it should succeed often enough to plan turns around."),
+    'Trip': ('324302', 'S', "Trip is Cyrus's main setup action. Aspera's trip trait means he can use it with both hands on the weapon, and at 10 feet of reach he can trip an enemy that cannot reach him. A prone target is off-guard, which turns on Laughing Shadow's extra damage and helps every melee ally, takes a –2 penalty to its own attacks, and has to spend an action to Stand, which provokes Reactive Strike from level 6. Its cost is the multiple attack penalty: a Spellstrike after a Trip is at −4, with Aspera's agile trait. It also stops working on creatures more than one size larger until Titan Wrestler at 12. With master Athletics from level 7, it should succeed often enough to plan turns around."),
     'Recall Knowledge': ('100003', 'B', "Recall Knowledge itself is rarely worth an action in combat, because Magus's Analysis does the same thing and recharges Spellstrike. It matters for its rules: Analysis uses it, so Cyrus's Arcana, Society and Lore proficiencies decide how often Analysis tells him something useful. The plain action is worth using on a second enemy he has already analysed today, or out of combat."),
     'Step': ('101231', 'B', "Step moves only 5 feet but never triggers reactions. With 10 feet of reach, a single Step usually turns an adjacent enemy into one he can hit but that cannot hit back, or moves him from a non-flanking square onto one. It is the safest use of a spare third action when nothing better is available."),
     'Reactive Strike': ('442201', 'A', "Reactive Strike is what makes Aspera's reach a threat on the enemy's turn as well as Cyrus's own. With 10 feet of reach it covers every square within two of him, it ignores the multiple attack penalty, and it punishes the actions enemies most want to take against a reach fighter: Stepping in, Standing up after a Trip, and casting with manipulate actions. It competes with a Shield Block for his one reaction, and enemies with their own reach or ranged attacks can avoid it, but in most fights it adds a free Strike every round or two."),
@@ -201,7 +201,7 @@ def combat_page():
 {levels}
 
 <h2 id="cb-turns">{ic("clock")}Turn patterns</h2>
-<p class="prose">Each card is one turn. Glyphs show action cost; tags show the multiple attack penalty at that point. Spellstrike counts as two attacks once it resolves, so any attack after it is at −10. Recharge, Analysis, Force Fang and Improvise Strategy have no attack trait.</p>
+<p class="prose">Each card is one turn. Glyphs show action cost; tags show the multiple attack penalty at that point. Spellstrike counts as two attacks once it resolves, so with Aspera's agile trait any attack after it is at −8. Recharge, Analysis, Force Fang and Improvise Strategy have no attack trait.</p>
 <nav class="jumpbar scroll sm">{sit}</nav>
 {turns()}
 

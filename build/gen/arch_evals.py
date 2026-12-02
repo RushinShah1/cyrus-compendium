@@ -57,8 +57,9 @@ save master five levels before Canny Acumen would. Dread Striker treats frighten
 off-guard to him, so Fear prepares a target for Laughing Shadow's extra damage, and Gang Up lets him
 flank with any ally who also has the target in reach, which a 10-foot reach makes routine. Mobility
 lets a Stride of half his Speed pass without triggering reactions, and Skill Mastery raises two
-skills and adds a skill feat. Sneak Attacker requires an agile or finesse weapon, which Aspera is
-not. Each of these feats takes the place of a class feat.""")
+skills and adds a skill feat. Sneak Attacker adds precision damage against off-guard targets with
+an agile weapon, so Aspera qualifies, and Laughing Shadow already has him striking off-guard enemies.
+Each of these feats takes the place of a class feat.""")
 
 a('Commander', '220514', 'A', 'Alternative at 9', """
 Commander Dedication suits Cyrus's training better than any other dedication and gives his allies
@@ -72,12 +73,11 @@ less beside allies who already rely on their reactions, and the dedication gives
 spellcasting.""")
 
 a('Investigator', '310244', 'B', 'Alternative at 9', """
-Investigator Dedication offers Cyrus a way to know an attack roll before he commits a spell to it,
-although how much it gives depends on Aspera. Investigator's Stratagem grants Devise a Stratagem,
+Investigator Dedication offers Cyrus a way to know an attack roll before he commits a spell to it.
+Investigator's Stratagem grants Devise a Stratagem,
 which rolls the d20 for his next Strike in advance for one action, so a poor roll can be answered
-with a save spell cast normally and a good one with his strongest Spellstrike. Read strictly, the
-substitution applies only to agile or finesse melee weapons, so he receives its full value only if
-Aspera gains the agile trait. It is a fortune effect and cannot be combined with Sure Strike. Known
+with a save spell cast normally and a good one with his strongest Spellstrike. The substitution
+applies only to agile or finesse melee weapons, which Aspera's agile trait satisfies. It is a fortune effect and cannot be combined with Sure Strike. Known
 Weaknesses adds a Recall Knowledge check to each use, Strategic Assessment reveals a target's lowest
 save on a hit, and Skill Mastery and Master Spotter raise two skills and his Perception. Weighing a
 decision before acting is already part of his character.""")

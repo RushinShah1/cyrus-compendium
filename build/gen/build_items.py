@@ -278,7 +278,7 @@ def weapon_row(n):
 
 def aspera_page():
     comp = table(['Weapon', 'Damage', 'Traits', 'Bulk'], [
-        ['<b>Aspera</b>', '1d8 slashing', 'Reach, Trip, Deadly d10', '2'],
+        ['<b>Aspera</b>', '1d8 slashing', 'Agile, Reach, Trip, Deadly d10', '2'],
         weapon_row('Fauchard'), weapon_row('Glaive'), weapon_row('Guisarme')])
     stave = table(['Stage', 'Rank', 'Spells', 'Role'],
                   [[a, b, ', '.join(f'<a href="#spells" class="xs">{H.escape(x)}</a>' for x in c), d] for a, b, c, d in STAVE])
