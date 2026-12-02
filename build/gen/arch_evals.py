@@ -23,7 +23,7 @@ def a(n, r, g, plan, ev=None):
     n += ' Dedication'
     if ev is None:
         ev = F[n][3]
-    F[n] = (r, g, plan, ' '.join(ev.split()))
+    F[n] = (r, g, plan, '\n\n'.join(' '.join(p.split()) for p in ev.strip().split('\n\n')))
 
 
 # ── Multiclass dedications ──
@@ -184,15 +184,30 @@ add a fly Speed equal to his Speed, a teleport to an ally's side, a reroll again
 and Herald's Weapon. A few of its later feats require Mythic Points. It suits a scholar and soldier
 who becomes the chosen servant of a deity of magic.""")
 
-a('Chronoskimmer', '332114', 'B', 'From level 2', """
-Chronoskimmer Dedication is a collection of small advantages in timing, several of which are good
-and none of which combines with Spellstrike. The dedication lets Cyrus replace his initiative roll
-with a fixed 10, or with an even chance of a 19 or a 1, and he acts first on a tie. Turn Back the
-Clock rerolls a failed save or skill check once a day. Reversing Charge is a Stride and a Strike
-that returns him to where he started, Borrow Time takes an action from his next turn to use now, and
-Steal Time imposes the effects of Slow once an hour without a spell slot. The
-archetype has no prerequisites, and each of these fills a spare action or a turn without a
-Spellstrike, so it adds options more than power.""")
+a('Chronoskimmer', '332114', 'A', 'From level 2', """
+Chronoskimmer Dedication is a strong archetype for Cyrus because its best feats turn the most
+important rolls of the day in his party's favour. Turn Back the Clock lets him reroll a failed
+saving throw or skill check once a day with a +1 bonus. Guide the Timeline, also once a day, makes
+an ally roll an attack roll or skill check twice and keep the higher result, or makes an enemy roll
+twice and keep the lower one unless it succeeds at a Will save. With one or two fights a day, both
+are available in nearly every fight and for the checks that matter most outside them, and Reset
+the Past at level 14 lets him use one of them a second time.
+
+The dedication also improves his initiative. When he rolls initiative he can use Stabilize Your
+Timestream, which sets his result to 10 plus his initiative modifier, or Destabilize Your
+Timestream, which replaces the roll with a DC 11 flat check: on a success his result is 19 plus his
+modifier, and on a failure it is 1 plus his modifier. Whichever he chooses, he acts before an enemy
+whose result ties with his. Against a single enemy, Destabilize Your Timestream is about as likely
+to put him first as a normal roll. Against a group it is far more likely, because a success puts
+him above nearly every enemy result, where a normal roll has to beat each of them. Combat
+Premonition instead lets two allies roll initiative twice while he rolls twice and keeps the worse
+result, so that they act early and he acts shortly before them in every later round.
+
+The feats do not directly enhance his core gameplan of broad spellcasting and powerful
+Spellstrikes, instead providing valuable dice manipulation and flexibility. One other point to
+note is that while additional reactions are always valuable and powerful, Cyrus will have one
+reaction to split between several valuable defensive reaction spells, Reactive Strike and Shield
+Block from the Shield cantrip.""")
 
 a('Sentinel', '050001', 'B', 'From level 2', """
 Sentinel Dedication is the largest defensive gain available to Cyrus and the one that sits least
