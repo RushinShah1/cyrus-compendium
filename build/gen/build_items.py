@@ -296,7 +296,8 @@ def aspera_page():
 <h2 id="a-weapon">The weapon</h2>
 <div class="grid2">
 <div class="panel"><h3>{ic("aspera")}Profile</h3><dl class="st">
-<dt>Category</dt><dd>Martial melee weapon</dd><dt>Group</dt><dd>Polearm</dd><dt>Hands</dt><dd>2</dd><dt>Damage</dt><dd>1d8 slashing</dd><dt>Traits</dt><dd>Agile, Reach, Trip, Deadly d10</dd><dt>Bulk</dt><dd>2</dd></dl></div>
+<dt>Category</dt><dd>Martial melee weapon</dd><dt>Group</dt><dd>Polearm</dd><dt>Hands</dt><dd>2</dd><dt>Damage</dt><dd>1d8 slashing</dd><dt>Traits</dt><dd>Agile, Reach, Trip, Deadly d10</dd><dt>Bulk</dt><dd>2</dd>
+<dt>Reach</dt><dd>10 feet</dd></dl></div>
 <div class="panel"><h3>{ic("shadowgrasp")}Shadow Synthesis</h3><p>Aspera's Shadow Synthesis ability lets it benefit from Laughing Shadow's off-guard damage boost while held in both hands, as if its wielder had a hand free.</p></div></div>
 <p class="muted">Published comparisons. Aspera matches the fauchard's shape, trading sweep for a bigger deadly die.</p>{comp}
 <h2 id="a-relic">Relic growth</h2>
