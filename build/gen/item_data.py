@@ -916,3 +916,76 @@ Bottled Omen lets Cyrus roll a saving throw twice and keep the better result, at
 it. He chooses whether to use it on each save, so it can be kept for the one that matters, though the minute is short
 and it has to be drunk as a fight begins. As a potion it can be loaded into a Potion Patch and drunk for one action
 without letting go of Aspera.""".split())
+
+
+# ───────── Defensive items from the survey of AC and save bonuses ─────────
+_iw('Floating Shield', '030200', 'B', 'Held item', 'Strapped to 1 hand', None, 'Levels 11+, greater from 15', """
+Floating Shield gives Cyrus a shield's +1 circumstance bonus to Armour Class for a minute without needing a hand, which
+suits a character who fights with both hands on a polearm. One action at the start of a hard fight does what the Shield
+cantrip does for an action every round, so across a long fight it saves several actions. The bonus is circumstance, so
+it does not add to Shield's, and while the shield floats he cannot Shield Block with it. The activation has the
+manipulate trait, so it is best used before an enemy is within reach. The base version works once a day, and the greater
+version as often as he likes.""")
+
+_iw('Clockwork Shield', '020000', 'D', 'Held item', 'Held in 1 hand', None, 'Levels 11+', """
+Clockwork Shield gives its bearer an extra reaction each turn for a minute that can be used only to Shield Block, which
+lets a shield fighter block every round and keep a reaction for something else. It has to be held in one hand, and
+Cyrus fights with both hands on Aspera, so he cannot use it.""")
+
+_iw("Lieutenant's Sash", '020000', 'C', 'Worn item', 'Invested', None, 'Levels 6+', """
+Lieutenant's Sash gives +1 to Cyrus's Armour Class against attacks made with a reaction he triggers, and +1 to saves
+those reactions call for, and once an hour it can give an ally the same protection. The bonus applies to the Reactive
+Strike that a Spellstrike's manipulate trait can provoke, which is the most common reaction he triggers. It is a small
+bonus, and it takes the belt slot that the Retrieval Belt needs, so it is worth wearing only if he does without that
+belt.""")
+
+_iw('Warding Tattoo', '020000', 'B', 'Worn item', 'Invested', None, 'Levels 5+', """
+Warding Tattoo gives Cyrus, once a day as a reaction, a +1 status bonus to Armour Class and saves and resistance 2
+against one attack, save or damaging effect, chosen once he sees it coming. As a tattoo it takes no worn slot, only an
+investment, and at 140 gold pieces it is one of the cheapest permanent defences he can add. The bonus is a status bonus,
+so it does not add to Heroism, and it uses the reaction he otherwise keeps for Reactive Strike.""")
+
+_iw('Sturdy Neck Stock', '030000', 'B', 'Worn item', 'Invested', None, 'Levels 11+', """
+Sturdy Neck Stock gives +1 to Armour Class against attacks while Cyrus is off-guard from flanking, and once a day for a
+minute it stops hidden, undetected and flanking creatures of his level or lower from making him off-guard at all. A
+front-line fighter with reach is often flanked, so the daily minute protects him in the fight that matters most. Gaze
+of the Mantis does the same without a time limit in the eyepiece slot, so the neck stock is the choice if that slot
+holds something he values more.""")
+
+_iw('Sihedron Ring', '020002', 'B', 'Worn item', 'Invested', None, 'Levels 6+, greater from 12', """
+Sihedron Ring gives a +1 status bonus to Armour Class against attacks made during reactions, +2 in the greater version,
+which covers the Reactive Strike a Spellstrike can provoke. It also makes Cyrus immune to severe cold and heat, which
+removes a whole class of travel hazards, and it can change the look of his armour and clothes at will. The bonus is a
+status bonus, so it does not add to Heroism.""")
+
+_cn('Conrasu Coin (Bythos)', '020100', 'C', 'Healing and defence', """
+Conrasu Coin (Bythos) is an armour talisman that gives +2 to Armour Class against one attack as a free action, then lets
+Cyrus Stride 10 feet without triggering reactions once the attack is resolved. The step out of reach after the attack is
+worth as much as the bonus, but it occupies the armour's talisman place, which the Mortalis Coin usually holds, and at
+200 gold pieces for a single use it is expensive.""")
+
+# ───────── Homebrew items ─────────
+_SG_BODY = (
+    "<p>This silver badge shows the crescent moon of Silverymoon inside a ring of fine warding script. The Spellguard issues it to members who are trained to hold a ward while they fight.</p>"
+    "<p>You gain a +1 item bonus to Arcana checks.</p>"
+    "<p>While you're in Arcane Cascade stance with the <em>shield</em> spell in effect or a shield raised, your circumstance bonus to AC from that spell or shield also applies to your saves against spells and other magical effects.</p>"
+    "<p>Damage you take from a spell or other magical effect while you're in Arcane Cascade can trigger your Shield Block reaction, even if the damage isn't physical. When you block damage from a magical effect in this way, increase the shield's Hardness by an amount equal to the resistance you have from Arcane Cascade.</p>"
+    "<p><strong>Activate—Raise the Ward</strong> <span class=\"pf\" title=\"Reaction\" aria-label=\"Reaction\">r</span> (concentrate) (greater and major only); <strong>Frequency</strong> once per day; "
+    "<strong>Trigger</strong> An enemy you're aware of hits you with a Strike or a spell attack, or you fail a save against an enemy's spell; "
+    "<strong>Requirements</strong> You have the <em>shield</em> spell prepared; <strong>Effect</strong> You immediately cast <em>shield</em>. Its circumstance bonus applies to your defences when determining the outcome of the triggering attack or spell.</p>"
+    "<div class=\"tw\"><table class=\"tbl vt\"><thead><tr><th>Version</th><th class=\"num\">Level</th><th class=\"num\">Price</th><th>Changes</th></tr></thead><tbody>"
+    "<tr><td><b>Spellguard Insignia</b></td><td class=\"num\">8</td><td class=\"num\">450 gp</td><td><span class=\"muted\">Base version</span></td></tr>"
+    "<tr><td><b>Spellguard Insignia (Greater)</b></td><td class=\"num\">12</td><td class=\"num\">2,000 gp</td><td>The item bonus to Arcana is +2, and the insignia gains Raise the Ward.</td></tr>"
+    "<tr><td><b>Spellguard Insignia (Major)</b></td><td class=\"num\">17</td><td class=\"num\">15,000 gp</td><td>The item bonus to Arcana is +3. If the circumstance bonus the insignia applies to your saves against spells and other magical effects is lower than +2, it is +2 instead; your circumstance bonus to AC doesn't change. Raise the Ward has a frequency of once per 10 minutes, and you can use it even if you're unable to cast <em>shield</em> because you used Shield Block with it; if you do, you cast the spell even though you normally couldn't.</td></tr>"
+    "</tbody></table></div>")
+I['Spellguard Insignia'] = dict(r='040001', g='B', cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev=' '.join("""
+Spellguard Insignia lets the Shield cantrip, or a raised shield, protect Cyrus's saves against magic as well as his
+Armour Class while he is in Arcane Cascade, and lets him Shield Block magical damage with extra Hardness. That is the
+main benefit of the Sparkling Targe study, in an item that leaves Laughing Shadow in place. The bonus lasts only while
+Shield is in effect, which costs an action each round, so it is strongest in a fight against spellcasters where the
+action buys protection against several spells. The greater version's reaction casts Shield after an enemy's hit or
+failed save has already been rolled, and the major version's +2 to saves matches what a steel shield gives a Sparkling
+Targe magus.""".split()),
+    custom={'name': 'Spellguard Insignia', 'url': '#items', 'source': 'homebrew', 'level': 'Item 8+', 'action': None, 'action_text': '',
+            'traits': [('Homebrew', '#items'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
+            'fields': [('Usage', 'worn'), ('Bulk', '—')], 'traditions': [], 'book': 'Homebrew item', 'body': _SG_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})

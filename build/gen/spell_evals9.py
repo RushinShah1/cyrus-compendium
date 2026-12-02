@@ -191,9 +191,9 @@ w('Gentle Landing', """Gentle Landing cancels a fall, however far, for anyone wi
 
 The need is rare but complete when it comes, which makes this a spell to carry as a scroll and hold in hand while his allies climb. A prepared slot is justified only on a day of flying or of travel along cliffs.""")
 
-w('Interposing Earth', """Interposing Earth is a defensive reaction that makes one attack or area effect less likely to hurt Cyrus and slightly smaller if it does. Before level 6 he has nothing else to spend his reaction on, so giving it a spare rank-1 slot is reasonable.
+w('Interposing Earth', """Interposing Earth is a defensive reaction that gives Cyrus standard cover against one Strike or one damaging area effect that calls for a Reflex save, adding 2 to his Armour Class or to that save, and reduces the damage by 2 if it still lands. Reflex is his weakest save through the middle levels, so a reaction that raises it against the area spell he sees coming is worth a cheap rank-1 slot on days when such spells are likely.
 
-From level 6 it has to be weighed against Reactive Strike, which is usually the better use of the reaction, and its protection is small beside Hidebound or Warping Pull at rank 2. It is a spell for the early levels only.""")
+The barrier also stays for three rounds as a low wall between him and the source, which can keep giving cover if he stays behind it. Heightened to rank 4, the damage reduction rises to 8, which makes it worth a higher slot once rank 4 is no longer his top rank. From level 6 it uses the reaction he also wants for Reactive Strike, so he saves it for the hit or area that would cost him more than his Reactive Strike would deal.""")
 
 w('Illusory Object', """Illusory Object is one of the most flexible spells Cyrus can know for use outside a fight. A false wall, a closed door where an open one stands or a crate to hide behind can settle an escape, an ambush or an infiltration in ways no combat spell can, and from a rank-2 slot the illusion holds up to touch and sound for an hour.
 

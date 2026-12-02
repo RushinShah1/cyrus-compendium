@@ -21,10 +21,13 @@ def _lvl(e):
 
 
 def icard(n, data, kind='item'):
-    try:
-        e = entry(n, kind, foundry_kind='item')
-    except KeyError:
-        e = entry(n, kind, foundry_kind='any')
+    if data.get('custom'):
+        e = data['custom']
+    else:
+        try:
+            e = entry(n, kind, foundry_kind='item')
+        except KeyError:
+            e = entry(n, kind, foundry_kind='any')
     tnames = [t for t, _ in e.get('traits', [])]
     TRAITS.update(tnames)
     plan = data.get('plan')
