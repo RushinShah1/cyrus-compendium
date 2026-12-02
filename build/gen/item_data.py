@@ -978,7 +978,7 @@ _SG_BODY = (
     "<tr><td><b>Spellguard Insignia (Greater)</b></td><td class=\"num\">12</td><td class=\"num\">2,000 gp</td><td>The item bonus to Arcana is +2, and the insignia gains Raise the Ward.</td></tr>"
     "<tr><td><b>Spellguard Insignia (Major)</b></td><td class=\"num\">17</td><td class=\"num\">15,000 gp</td><td>The item bonus to Arcana is +3. If the circumstance bonus the insignia applies to your saves against spells and other magical effects is lower than +2, it is +2 instead; your circumstance bonus to AC doesn't change. Raise the Ward has a frequency of once per 10 minutes, and you can use it even if you're unable to cast <em>shield</em> because you used Shield Block with it; if you do, you cast the spell even though you normally couldn't.</td></tr>"
     "</tbody></table></div>")
-I['Spellguard Insignia'] = dict(r='040001', g='B', cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev=' '.join("""
+I['Spellguard Insignia'] = dict(r='040001', g='A', cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev=' '.join("""
 Spellguard Insignia lets the Shield cantrip, or a raised shield, protect Cyrus's saves against magic as well as his
 Armour Class while he is in Arcane Cascade, and lets him Shield Block magical damage with extra Hardness. That is the
 main benefit of the Sparkling Targe study, in an item that leaves Laughing Shadow in place. The bonus lasts only while
