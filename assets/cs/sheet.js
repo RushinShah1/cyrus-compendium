@@ -62,7 +62,9 @@ function blank(name) {
 // bring characters saved by earlier versions up to date
 const STAVE = [['time-sense', 0, 8], ['figment', 0, 8], ['sure-strike', 1, 8], ['befuddle', 1, 8], ['illusory-object', 1, 8], ['loose-times-arrow', 2, 8], ['invisibility', 2, 8],
   ['embed-message', 2, 8], ['time-jump', 3, 8], ['slow', 3, 8], ['illusory-disguise', 3, 8], ['wall-of-mirrors', 4, 10], ['vision-of-death', 4, 10], ['space-fold-gate', 5, 12],
-  ['synesthesia', 5, 12], ['cast-into-time', 6, 14], ['mislead', 6, 14], ['clairvoyance', 4, 16], ['haste', 7, 16], ['true-target', 7, 16]];
+  ['synesthesia', 5, 12], ['clairvoyance', 4, 14], ['cast-into-time', 6, 14], ['mislead', 6, 14],
+  ['inevitable-disaster', 5, 16], ['haste', 7, 16], ['true-target', 7, 16], ['word-of-revision', 6, 18], ['disappearance', 8, 18], ['quandary', 8, 18],
+  ['spell-riposte', 7, 20], ['bilocation', 9, 20], ['heroism', 9, 20]];
 const ASPERA_RELIC = {relic: true, aspects: ['Time', 'Mind'], page: 'aspera',
   desc: "Cyrus's relic polearm. Reach 10 feet, including two squares diagonally.",
   abil: [{n: 'Shadow Synthesis', text: "Aspera counts as leaving a hand free for Laughing Shadow's extra damage against off-guard targets while you hold it in both hands."}],
@@ -72,7 +74,7 @@ const ASPERA_RELIC = {relic: true, aspects: ['Time', 'Mind'], page: 'aspera',
     {n: 'Arcane Persuasion', lv: 17, kind: 'Relic ability', text: "While the relic is on your person, you gain a +2 item bonus to Arcana and Society checks. When you interact with spellcasters or creatures with magical traits, or the subject is magic, you can use Arcana in place of Diplomacy to Make an Impression or Request, and in place of Deception to Lie."}]};
 function asperaStave() {
   return {id: 'staff-aspera', name: "Aspera's stave", kind: 'staff', trad: 'arcane', attr: 'int', prof: 'class', known: [], used: 0, extra: 0,
-    staff: STAVE.map(([s, rank, lv]) => ({k: 'sp:' + s, rank, lv})), note: 'Cast through Aspera with Fused Staff. Synesthesia needs occult spellcasting.'};
+    staff: STAVE.map(([s, rank, lv]) => ({k: 'sp:' + s, rank, lv})), note: 'Cast through Aspera with Fused Staff. Synesthesia, Inevitable Disaster and Heroism need occult spellcasting.'};
 }
 function migrate(c) {
   for (const [k, v] of Object.entries(blank())) if (c[k] == null) c[k] = v;
@@ -105,11 +107,11 @@ function migrate(c) {
     }
     c.mig = 4;
   }
-  if (c.mig < 7) {
-    // restore Aspera's stave list in saved sheets
+  if (c.mig < 8) {
+    // Aspera's stave list now runs to level 20
     const st = c.spells.entries.find(e => e.id === 'staff-aspera');
-    if (st) st.staff = asperaStave().staff;
-    c.mig = 7;
+    if (st) { const fresh = asperaStave(); st.staff = fresh.staff; st.note = fresh.note; }
+    c.mig = 8;
   }
   return c;
 }
