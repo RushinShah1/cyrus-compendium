@@ -1322,7 +1322,7 @@ function itemPanel(id) {
     if (r.apex) f.push(['Apex', `raises ${ATTR_NAME[r.apex]}${res.apex && res.apex.id === id ? ', active' : inv.inv ? ', not active: another apex item is' : ', when invested'}`]);
     const facts = `<dl class="cs-facts">${f.filter(x => x[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v === runeSummary(r, inv, true).replace(/^: /, '') ? v : esc(v)}</dd></div>`).join('')}</dl>`;
     const traits = (r.tr || []).length ? `<div class="cs-trs">${r.tr.map(t => `<span class="trait">${esc(t.replace(/-/g, ' '))}</span>`).join('')}</div>` : '';
-    const abil = (c && c.abil || []).map(a => `<p><b>${esc(a.n)}</b> ${esc(a.text)}</p>`).join('');
+    const abil = ((c && c.abil) || r.abil || []).map(a => `<p><b>${esc(a.n)}</b> ${esc(a.text)}</p>`).join('');
     let relic = '';
     if (c && c.relic) {
       relic = `<h3>Relic</h3>${(c.aspects || []).length ? `<p><b>Aspects</b> ${esc(c.aspects.join(' and '))}</p>` : ''}
