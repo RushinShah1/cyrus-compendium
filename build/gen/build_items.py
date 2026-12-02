@@ -232,9 +232,7 @@ STAVE = [
     ('Level 16', 'Rank 5', ['Rewinding Step'], 'Cast before a fight; Sustaining it later returns him to that spot from up to 500 feet away.'),
     ('Level 16', 'Rank 7', ['Haste', 'True Target'], 'Haste at rank 7 targets six creatures, which covers the whole party for 7 charges.'),
     ('Level 18', 'Rank 6', ['Word of Revision'], 'A reaction that lets a creature reroll a failed save, or keeps it at 1 Hit Point instead of 0.'),
-    ('Level 18', 'Rank 8', ['Disappearance', 'Quandary'], 'Invisibility to every precise sense, and a puzzle prison with no save when it lands.'),
     ('Level 20', 'Rank 7', ['Contingency'], 'Cast after daily preparations with a spell of rank 4 or lower on himself, which then takes effect as a reaction to a trigger he sets.'),
-    ('Level 20', 'Rank 9', ['Foresight', 'Bilocation'], 'An hour of rerolls against danger for one creature, and a second body he can act from.'),
 ]
 GIFTS = [('Repository of Knowledge', 'First minor gift', 'Mind'), ('Sands of the Hourglass', 'Second minor gift, relic level 5+', 'Time'),
          ('Precognition', 'First major gift, 9+', 'Time'), ('Temporal Pulse', 'Second major gift, 13+', 'Time'),
