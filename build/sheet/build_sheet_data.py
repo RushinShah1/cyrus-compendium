@@ -389,6 +389,57 @@ for fname, typ in (('spells', 'spell'), ('equipment', 'equipment'), ('feats', 'f
         nleg += 1
 print('renamed legacy entries added', nleg)
 
+# ───────── Archives of Nethys items that the Foundry data doesn't have ─────────
+FN_ALL = {(r['n'] or '').lower() for r in DB.values()}
+nao = 0
+for x in json.load(open('/home/claude/ext/aon/2e/data/equipment.json')):
+    if (x.get('item_category') or '') in ('Weapons', 'Armor', 'Shields', 'Materials') or x.get('remaster_id') or x.get('exclude_from_search'):
+        continue
+    if x.get('price_raw') is None and x.get('item_child_id'):
+        continue
+    trs = [sluggify(t2) for t2 in _l(x.get('trait_raw') or x.get('trait'))]
+    t = 'consumable' if 'consumable' in trs else 'equipment'
+    if x['name'].lower() in FN_ALL or basename(x['name']) + '|' + t in FNAMES:
+        continue
+    key = 'ao:' + sluggify(x['name'])
+    if key in DB:
+        continue
+    r = {'k': key, 'n': x['name'], 't': t, 'sl': sluggify(x['name']), 'lv': int(x.get('level') or 0) if str(x.get('level') or '0').lstrip('-').isdigit() else 0,
+         'tr': trs, 'src': x.get('primary_source'), 'cp': int(float(x.get('price') or 0))}
+    b = x.get('bulk')
+    r['bulk'] = float(b) if b not in (None, '', '-') and re.match(r'^[0-9.]+$', str(b)) else 0
+    if x.get('usage'):
+        r['use'] = sluggify(x['usage'])
+    if (x.get('rarity') or 'common') != 'common':
+        r['rar'] = x['rarity'].lower()
+    gk = bid.get(x.get('id'))
+    if gk:
+        r['g'] = gk
+    DB[key] = r
+    FN_ALL.add(x['name'].lower())
+    nao += 1
+print('Archives of Nethys items added', nao)
+
+# ───────── homebrew items from the compendium ─────────
+def _hb(n, lv, cp, use, tr, abil, rules=None):
+    key = 'hb:' + sluggify(n)
+    DB[key] = {'k': key, 'n': n, 't': 'equipment', 'sl': sluggify(n), 'lv': lv, 'tr': ['homebrew'] + tr, 'src': 'Homebrew', 'cp': cp, 'bulk': 0,
+               'use': use, 'abil': abil, **({'rules': rules} if rules else {}), **({'rar': 'rare'} if 'rare' in tr else {}), **({'rar': 'unique'} if 'unique' in tr else {})}
+_SG = "While you're in Arcane Cascade with the shield spell in effect or a shield raised, the circumstance bonus to AC from it also applies to your saves against spells and other magical effects. Damage from a spell or other magical effect can trigger Shield Block while you're in Arcane Cascade, and the shield's Hardness increases by your Arcane Cascade resistance against it."
+_RW = "Reaction (concentrate), once per day. Trigger: an enemy you're aware of hits you with a Strike or a spell attack, or you fail a save against an enemy's spell. Requirements: you have the shield spell prepared. Effect: you cast shield, and its circumstance bonus applies to the triggering attack or spell."
+for n, lv, cp, arc, extra in (('Spellguard Insignia', 8, 45000, 1, []),
+                               ('Spellguard Insignia (Greater)', 12, 200000, 2, [{'n': 'Raise the Ward', 'text': _RW}]),
+                               ('Spellguard Insignia (Major)', 17, 1500000, 3, [{'n': 'Raise the Ward', 'text': _RW.replace('once per day', 'once per 10 minutes') + ' You can use it even if you used Shield Block with shield in the last 10 minutes.'},
+                                                                              {'n': 'Major ward', 'text': 'The bonus to saves against spells and other magical effects is at least +2.'}])):
+    _hb(n, lv, cp, 'worn', ['rare', 'invested', 'magical'], [{'n': 'Spellguard ward', 'text': _SG}] + extra,
+        [{'key': 'FlatModifier', 'selector': 'arcana', 'type': 'item', 'value': arc}])
+_RP = "Fill the patch with a potion (1 minute, two hands). Activate (1 action, concentrate): the potion affects you without your holding it. The patch isn't used up and can be filled again. An unused potion lapses at your daily preparations, and only one potion patch works on you at a time."
+_hb('Reusable Potion Patch', 6, 20000, 'worn', ['invested', 'magical'], [{'n': 'Reusable patch', 'text': 'Holds a potion of level 10 or lower; activates once per day. ' + _RP}])
+_hb('Reusable Potion Patch (Greater)', 12, 180000, 'worn', ['invested', 'magical'], [{'n': 'Reusable patch', 'text': 'Holds a potion of any level; activates twice per day. ' + _RP}])
+_SM = "Return to the Bottle (1 action, concentrate): Smudge, within 30 feet, flows back into the bottle, where it can't act or be harmed. Unstopper (1 action, concentrate): Smudge flows out into an adjacent space. At 0 Hit Points Smudge collapses into ink, which flows back into the bottle if it's within 30 feet or can be collected with an Interact action. If the bottle is destroyed, the ink can be gathered into any container but can't reform until the bottle is repaired or replaced; Smudge then reforms inside it."
+_hb("Smudge's Ink Bottle", 4, 9000, 'worn', ['unique', 'invested', 'magical'], [{'n': 'Smudge', 'text': "Smudge is your familiar, with two familiar or master abilities chosen each day. It reforms 24 hours after falling. Special: if you have a familiar from the Witch Dedication, the witch class or a wizard's improved familiar attunement thesis, that familiar is Smudge and gains two more abilities each day. " + _SM}])
+_hb("Smudge's Ink Bottle (Greater)", 9, 65000, 'worn', ['unique', 'invested', 'magical'], [{'n': 'Smudge', 'text': "Smudge is your familiar, with four familiar or master abilities chosen each day. It reforms 1 hour after falling. Special: if you have a familiar from the Witch Dedication, the witch class or a wizard's improved familiar attunement thesis, that familiar is Smudge and gains four more abilities each day. " + _SM}])
+
 # ───────── spells per day, from the Foundry class journals ─────────
 SLOTS = {}
 jd = json.load(open(f'{P}/journals/classes.json'))
