@@ -618,7 +618,7 @@ _SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
          'Gaseous Form', 'Globe of Invulnerability', 'Hallucinatory Terrain',
          'Stoneskin', 'Cloudkill', 'Crushing Despair', 'Passwall', 'Prying Eye', 'Tongues',
          'Feeblemind', 'Dimensional Lock', 'Magnificent Mansion', 'Plane Shift', 'Tempest of Shades', 'Discern Location',
-         'Horrid Wilting']
+         'Horrid Wilting', 'Obscuring Mist', 'Mind Blank', 'Summon Archmage', 'Time Stop']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
@@ -650,6 +650,18 @@ _MENTION = {
  },
  7: {
   'Force Cage': ('B', "Works as Lifewood Cage does, but its bars of force can't be counteracted by magic of its rank or lower and have no weakness to void damage, while any casting of disintegrate destroys them."),
+ },
+ 8: {
+  'Maze': ('A', 'Works as Quandary does, but the trapped creature escapes with Survival or Perception, where Quandary allows Occultism, Perception or Thievery.'),
+  'Scintillating Pattern': ('B', 'Works as Confusing Colors does, but without the subtle trait, so anyone watching can tell he cast it.'),
+ },
+ 9: {
+  'Meteor Swarm': ('C', 'Works as Falling Stars does, but its explosions always deal fire damage, where Falling Stars lets him choose sonic, fire, cold or electricity.'),
+  'Shapechange': ('D', 'A battle form that can switch shapes with one action; like Metamorphosis, it stops him using Aspera, Spellstrike or Arcane Cascade while it lasts.'),
+  'Summon Draconic Legion': ('C', 'Works as Incarnate Draconic Legion does, but its breaths deal acid, cold, electricity, fire or poison, where the arcane version of Incarnate Draconic Legion deals force or mental damage.'),
+ },
+ 10: {
+  'Wish': ('D', 'Rank 10, which a magus never casts.'),
  },
 
 }
