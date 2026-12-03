@@ -1080,3 +1080,41 @@ turn, so for one action it speeds up Cyrus and every ally fighting in the area. 
 creatures inside it frightened 2 on a failed Will save, which is strong control in a crowded fight, and the black and
 blue clouds give concealment or resistance to electricity. It has to be held to use, so like other held consumables
 it costs a regrip in a fight, and it is best used just before one.""")
+
+
+# ───────── Outlier-search items (3 December) ─────────
+def _ip(n, r, g, cat, slot, plan, band, ev):
+    I[n] = dict(r=r, g=g, cat=cat, slot=slot, plan=plan, band=band,
+                ev='\n\n'.join(' '.join(p.split()) for p in ev.strip().split('\n\n')))
+
+
+_ip('Quickstrike', '400300', 'C', 'Weapon rune', 'Weapon property', None, 'Levels 16+', """
+Quickstrike makes Cyrus permanently quickened, with the extra action usable only for a Strike with Aspera. On its own
+that is a free attack every turn, which is why it is among the most expensive property runes.
+
+It does less for him than that suggests. On a turn he Spellstrikes, the extra Strike either comes first and pushes
+the Spellstrike to a −5 multiple attack penalty, or comes after it at −10, so it is rarely worth taking, and its value
+lies in the turns he spends recharging. In the fights where an extra action matters most he aims to be quickened more
+flexibly, by Hasted Assault, Haste or a Potion of Quickness, and being quickened by two sources still gives only one
+extra action, so the rune adds nothing while those last.""")
+
+_ip('Pocket Watch of Stethelos', '004200', 'C', 'Held item', 'Held in 1 hand', None, 'Levels 8+', """
+The Pocket Watch of Stethelos holds two rare time effects at item 8. Once a day it gives an ally an extra Step or
+Stride for one action, and once a day it lets its holder take three moves while time stands still, so no enemy can
+react to any of them. The second is a stronger form of the Time Jump spell, and the watch provides it every day
+without a slot.
+
+For Cyrus the obstacle is his hands. The watch has to be held to activate, and with Aspera in both hands, drawing it
+costs an action on top of each activation. That turns the paused movement into a whole turn spent moving, and gives an
+ally's extra Stride a two-action price. It suits an escape or a rescue that has to happen without triggering
+reactions, but it doesn't fit his turns in a fight.""")
+
+_ip('Tallowheart Mass', '030300', 'C', 'Held item', 'Held in 1 hand', None, 'Levels 8+', """
+Tallowheart Mass is three single-use portions in one item, and each can be spent on whichever effect the moment calls
+for: a minute of quickened Strikes, healing of 4d8+12 Hit Points (a little more than a moderate healing potion), or a
+minute of resistance 10 to fire. That flexibility across three uses is good value for item 8.
+
+For Cyrus it compares poorly with a Potion of Quickness in a Potion Patch. The mass has to be held, and the quickening
+portion is rubbed between both hands, so using it means letting go of Aspera and spending actions to draw it and take
+up his grip again, where the patch costs a single action. Its extra action is also limited to Strikes, which serve him
+less than the potion's choice of Stride or Strike.""")
