@@ -607,8 +607,10 @@ for _r, _l in _LEGACY.items():
         CG[_n] = 'D'
 
 # legacy printings reviewed with Rushin: promoted to full cards, or left out because the remaster version is identical
-_CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce Flame', 'Ray of Frost']
-_SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands']
+_CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce Flame', 'Ray of Frost',
+         'Floating Disk', 'Ray of Enfeeblement', 'Disguise Magic', 'Magic Aura']
+_SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
+         'Color Spray', 'Feather Fall', 'Longstrider', 'Mage Armor', 'Magic Missile', 'Magic Weapon']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
