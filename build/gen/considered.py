@@ -608,9 +608,12 @@ for _r, _l in _LEGACY.items():
 
 # legacy printings reviewed with Rushin: promoted to full cards, or left out because the remaster version is identical
 _CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce Flame', 'Ray of Frost',
-         'Floating Disk', 'Ray of Enfeeblement', 'Disguise Magic', 'Magic Aura']
+         'Floating Disk', 'Ray of Enfeeblement', 'Disguise Magic', 'Magic Aura',
+         'Flaming Sphere', 'Glitterdust']
 _SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
-         'Color Spray', 'Feather Fall', 'Longstrider', 'Mage Armor', 'Magic Missile', 'Magic Weapon']
+         'Color Spray', 'Feather Fall', 'Longstrider', 'Mage Armor', 'Magic Missile', 'Magic Weapon',
+         'Unseen Servant', 'Comprehend Language', 'Endure Elements', 'False Life', 'Gentle Repose', 'Hideous Laughter',
+         'Continual Flame', 'Magic Mouth']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
