@@ -1028,7 +1028,7 @@ _hb("Smudge's Ink Bottle", '000323', 'A', 'Item 4+', ['Unique', 'Invested', 'Mag
     "<p>If Smudge is reduced to 0 Hit Points, it collapses into a pool of shimmering ink. The ink flows back into the bottle on its own if the bottle is within 30 feet; otherwise you can collect it into the bottle with an Interact action while adjacent to it. Smudge then reforms inside the bottle and can't come out until 24 hours have passed. If the bottle is destroyed, Smudge remains a pool of ink that can be gathered into any container, but it can't reform or come out until the bottle is repaired or replaced, and then it reforms inside the bottle.</p>"
     "<p><strong>Special</strong> If you gain a familiar from the Witch Dedication or the witch class, or as a wizard with the improved familiar attunement arcane thesis, that familiar is Smudge, and the bottle gives it two additional familiar or master abilities each day.</p>"
     + _vt([("Smudge's Ink Bottle", 4, '90 gp', '<span class="muted">Base version</span>'),
-           ("Smudge's Ink Bottle (Greater)", 9, '650 gp', 'You choose four familiar or master abilities each day instead of two, and the Special ability gives four additional abilities instead of two. Smudge reforms after 1 hour instead of 24 hours.')]),
+           ("Smudge's Ink Bottle (Greater)", 9, '700 gp', 'You choose four familiar or master abilities each day instead of two, and the Special ability gives four additional abilities instead of two. Smudge reforms after 1 hour instead of 24 hours.')]),
     """
 Smudge's Ink Bottle gives Cyrus a familiar that grows with him, and from level 9 it is one of the strongest items he carries, because it turns his Witch Dedication familiar into a source of spell slots and combat actions. The base bottle's two abilities a day suit exploration and research at first: Flier and Share Senses for scouting, or Skilled (Arcana) and Second Opinion for an automatic Aid on his Arcana checks to Recall Knowledge. From level 7, Spell Battery adds a spell slot three ranks below his highest, which serves his broad spellcasting better than any other ability.
 
@@ -1118,3 +1118,50 @@ For Cyrus it compares poorly with a Potion of Quickness in a Potion Patch. The m
 portion is rubbed between both hands, so using it means letting go of Aspera and spending actions to draw it and take
 up his grip again, where the patch costs a single action. Its extra action is also limited to Strikes, which serve him
 less than the potion's choice of Stride or Strike.""")
+
+
+# ───────── Hexweave Hauberk (homebrew armour, 3 December) ─────────
+_FREE = '<span class="pf" title="Free action" aria-label="Free action">f</span>'
+
+
+def _sp(n, i):
+    return f'<a href="https://2e.aonprd.com/Spells.aspx?ID={i}"><em>{n}</em></a>'
+
+
+_HX_BODY = (
+    "<p>Fine wire runs through the links of this lattice armor in a pattern of interlocking hexagons, each cell no wider than a fingernail. While the armor holds a spell, a faint light runs along the edges of every cell. When the spell is released, the pattern goes dark again.</p>"
+    "<p><strong>Activate—Charge Hexweave</strong> 1 minute (concentrate); <strong>Frequency</strong> once per day, during your daily preparations; <strong>Effect</strong> You expend a spell slot and release its energy into the wire. The energy spreads from cell to cell until the whole pattern holds it, and the lattice shapes it into one of the following spells, chosen by you. The slot must be of the spell's listed rank or higher. You don't need to know the spell or have it in your spellbook, because the pattern does the shaping. The armor stores the spell until your next daily preparations.</p>"
+    "<ul>"
+    f"<li>1st: {_sp('interposing earth', 1337)}</li>"
+    f"<li>2nd: {_sp('warping pull', 2486)}</li>"
+    f"<li>3rd: {_sp('defensive prescience', 2671)}</li>"
+    f"<li>4th: {_sp('zephyr slip', 1327)}</li>"
+    f"<li>5th: {_sp('shadow siphon', 274)} (greater and major only)</li>"
+    f"<li>6th: {_sp('scintillating safeguard', 2023)} (greater and major only)</li>"
+    f"<li>7th: {_sp('spell riposte', 2027)} (major only)</li>"
+    f"<li>8th: {_sp('mimic spell', 2298)} (major only)</li>"
+    "</ul>"
+    f"<p><strong>Activate—Unleash Hexweave</strong> {_FREE} (concentrate); <strong>Frequency</strong> once per day; <strong>Trigger</strong> The trigger of the spell stored in the armor occurs; <strong>Effect</strong> The hexagonal links nearest the danger lift from the armor and lock into the shape of the stored spell, and its effect takes form from the pattern. The armor casts the stored spell as an arcane spell, heightened to the rank of the expended spell slot, using your spell attack modifier and spell DC. If the spell requires a counteract check, use your spell attack modifier as the counteract modifier. Once the spell resolves, the links settle back into place and the pattern goes dark.</p>"
+    + _vt([('Hexweave Hauberk', 9, '1,250 gp', '<i>+1 resilient sunweave lattice armor</i>; spells of 1st to 4th rank.'),
+           ('Hexweave Hauberk (Greater)', 14, '9,500 gp', '<i>+2 greater resilient mobile greater sunweave standard-grade djezet lattice armor</i>; adds the 5th- and 6th-rank spells.'),
+           ('Hexweave Hauberk (Major)', 20, '185,000 gp', '<i>+3 major resilient mobile antimagic major sunweave greater fortification high-grade djezet lattice armor</i>; adds the 7th- and 8th-rank spells.')]))
+
+I['Hexweave Hauberk'] = dict(r='041321', g='S', cat='Worn item', slot='Armour', plan=None, band='Homebrew item', ev='\n\n'.join(' '.join(q.split()) for q in """
+Hexweave Hauberk is Cyrus's own lattice armour with one added ability. Each morning he spends a spell slot to store a
+defensive reaction in it, and once that day the armour casts the spell as a free action when its trigger occurs.
+Because the armour casts it, the spell costs neither his reaction, which stays free for Reactive Strike, nor a hand,
+and he doesn't need it in his spellbook. The armour takes its runes in the normal way, so the ability comes without
+giving up any part of his rune plan.
+
+The list covers most of the threats he faces. Interposing Earth gives cover on a Reflex save against a damaging area,
+his weakest defence, and Defensive Prescience protects Smudge when an enemy attacks it. Warping Pull and Zephyr Slip
+move an ally or Cyrus himself out of danger. The greater version adds Shadow Siphon and Scintillating Safeguard, which
+reduce a damaging spell or effect for several allies at once, and the major version adds Spell Riposte and Mimic
+Spell, which turn an enemy's spell back on its caster or let Cyrus cast it himself. Each spell is heightened to the
+slot spent, which also raises the counteract rank of the three that counteract.
+
+The cost is one spell slot a day and a choice made before the day's threats are known, so on a day when the stored
+spell's trigger never comes, the slot is spent for nothing.""".strip().split('\n\n')),
+    custom={'name': 'Hexweave Hauberk', 'url': '#items', 'source': 'homebrew', 'level': 'Item 9+', 'action': None, 'action_text': '',
+            'traits': [('Homebrew', '#items'), ('Rare', 'https://2e.aonprd.com/Traits.aspx?ID=683'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
+            'fields': [('Usage', 'worn armor'), ('Bulk', '2')], 'traditions': [], 'book': 'Homebrew item', 'body': _HX_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})

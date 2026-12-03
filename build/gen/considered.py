@@ -671,3 +671,14 @@ for _r, _d in _MENTION.items():
             _dd.pop(_n, None)
         C.setdefault(_r, {})[_n] = _why
         CG[_n] = _g
+
+
+# every listed spell now has a full card (spell_evals11, 3 December 2026), so the lists are emptied
+import re as _re, os as _os  # noqa: E402
+_NEW = _re.findall(r"^n\((['\"])(.*?)\1,", open(_os.path.join(_os.path.dirname(__file__), 'spell_evals11.py')).read(), _re.M)
+for _q, _n in _NEW + [('', 'Elemental Counter')]:
+    for _d in C.values():
+        _d.pop(_n, None)
+    CG.pop(_n, None)
+for _r in [k for k, v in C.items() if not v]:
+    del C[_r]

@@ -240,11 +240,13 @@ def considered_html(rank):
 def build():
     secs = []
     nav = []
-    for rank in range(0, 10):
+    for rank in sorted(RANKS):
         names = [(n, False) for n in RANKS[rank]] + [(n, True) for n in OCCULT.get(rank, [])]
         cards = '\n'.join(card(n, rank, o) for n, o in names)
         if rank == 0:
             h, sub = 'Cantrips', 'Five prepared each day. Cantrips heighten to half Cyrus\'s level, rounded up.'
+        elif rank == 10:
+            sub = 'A magus has no rank-10 slots. These are cast from rank-10 scrolls, available in the campaign from level 19.'
         else:
             lv = SLOT_LVL[rank]
             sub = f'First slot at level {lv}, second at level {lv + 1}.' if rank > 1 else 'Two slots from level 2.'
@@ -304,7 +306,7 @@ def controls_html():
     xbtn = ''.join(f'<button class="chip mini act" data-m="acts" data-v="{v}" title="{lab}" aria-label="{lab}">{kit.action_span(k)}</button>' for v, k, lab in acts) + \
         '<button class="chip mini act" data-m="acts" data-v="long" title="Cast over 1 minute or longer">{}Longer</button>'.format(ic('hourglass'))
     gbtn = ''.join(f'<button class="chip mini g-{g}{" on" if g in "SA" else ""}" data-m="grades" data-v="{g}">{g}</button>' for g in 'SABCDF')
-    kbtn = ''.join(f'<button class="chip mini rk" data-m="ranks" data-v="{r}">{"Cantrip" if r == 0 else r}</button>' for r in range(10))
+    kbtn = ''.join(f'<button class="chip mini rk" data-m="ranks" data-v="{r}">{"Cantrip" if r == 0 else r}</button>' for r in sorted(RANKS))
     tl = sorted(TRAITS.items(), key=lambda kv: kv[0].lower())
     topts = ''.join(f'<div class="topt" data-n="{H.escape(t.lower())}"><label><input type="checkbox" value="{H.escape(t.lower())}"><span>{H.escape(t)}</span></label><span class="tn">{n}</span><button type="button" class="tx" data-x="{H.escape(t.lower())}" aria-pressed="false" aria-label="Exclude {H.escape(t)}">Exclude</button></div>' for t, n in tl)
     trait_row = f'''<div class="tsel" id="tsel"><button class="chip tbtn" type="button" aria-expanded="false" aria-controls="tpanel">{ic("rules")}<span class="tlab">Choose traits and tags</span><span class="caret" aria-hidden="true">▾</span></button>
