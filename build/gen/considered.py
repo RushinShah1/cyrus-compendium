@@ -609,13 +609,14 @@ for _r, _l in _LEGACY.items():
 # legacy printings reviewed with Rushin: promoted to full cards, or left out because the remaster version is identical
 _CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce Flame', 'Ray of Frost',
          'Floating Disk', 'Ray of Enfeeblement', 'Disguise Magic', 'Magic Aura',
-         'Flaming Sphere', 'Glitterdust', 'Phantom Steed', 'Touch of Idiocy', 'Glyph of Warding', 'Invisibility Sphere', 'Private Sanctum']
+         'Flaming Sphere', 'Glitterdust', 'Phantom Steed', 'Touch of Idiocy', 'Glyph of Warding', 'Invisibility Sphere', 'Private Sanctum', 'Veil']
 _SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
          'Color Spray', 'Feather Fall', 'Longstrider', 'Mage Armor', 'Magic Missile', 'Magic Weapon',
          'Unseen Servant', 'Comprehend Language', 'Endure Elements', 'False Life', 'Gentle Repose', 'Hideous Laughter',
          'Scorching Ray', 'Spider Climb',
          'Nondetection', 'Vampiric Touch', 'Blink', 'Dimension Door', 'Dimensional Anchor', 'Freedom of Movement',
-         'Gaseous Form', 'Globe of Invulnerability', 'Hallucinatory Terrain']
+         'Gaseous Form', 'Globe of Invulnerability', 'Hallucinatory Terrain',
+         'Stoneskin', 'Cloudkill', 'Crushing Despair', 'Passwall', 'Prying Eye', 'Tongues']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
@@ -633,6 +634,15 @@ _MENTION = {
  3: {
   'Hypnotic Pattern': ('B', 'Works as Hypnotize does, but without the subtle trait, so anyone watching can tell he cast it.'),
   'Meld into Stone': ('D', 'Merges him into stone for 10 minutes; One with Stone does the same and can also turn him into a stone for 8 hours.'),
+ },
+ 4: {
+  'Resilient Sphere': ('C', 'Works as Containment does at rank 4, but only on a creature of Large size or smaller, and it gains nothing from a higher slot.'),
+ },
+ 5: {
+  'Shadow Walk': ('C', 'Fast travel along the Shadow Plane for him and nine others, at about twenty times normal pace and with a risk of meeting what lives there; Umbral Journey is slightly faster and takes one more traveller.'),
+ },
+ 6: {
+  'Baleful Polymorph': ('B', "Works as Cursed Metamorphosis does, but without the curse trait, so effects that remove curses don't end it."),
  },
 
 }
