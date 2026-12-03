@@ -605,3 +605,11 @@ for _r, _l in _LEGACY.items():
             continue
         C.setdefault(_r, {})[_n] = f'Legacy spell replaced by {_rm} in the remaster.'
         CG[_n] = 'D'
+
+# legacy printings reviewed with Rushin: promoted to full cards, or left out because the remaster version is identical
+_CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce Flame', 'Ray of Frost']
+_SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands']
+for _n in _CARD + _SAME:
+    for _d in C.values():
+        _d.pop(_n, None)
+    CG.pop(_n, None)
