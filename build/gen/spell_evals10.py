@@ -15,8 +15,6 @@ def regrade(name, g):
     E[name] = (r, g + old[1:], e)
 
 
-regrade('Telekinetic Hand', 'B')
-
 # ───────────────────────── cantrips ─────────────────────────
 n('Acid Splash', '200000', 'D--', """As an acid cantrip on an attack roll, Acid Splash deals the least damage of any attack cantrip, starting at a single d6 and only gaining another every second rank. Through a Spellstrike it uses the Strike's roll as Gouging Claw and Ignition do, but it adds a little over half of what they add, and its persistent acid only appears on a critical hit. Its one use would be against an enemy with a weakness to acid, and Caustic Blast already covers that case while still dealing damage when the Strike misses.""")
 
@@ -30,4 +28,6 @@ n('Ghost Sound', '000002', 'C--', """Ghost Sound creates a simple noise at a poi
 
 n('Produce Flame', '300000', 'C--', """As a fire cantrip on an attack roll, Produce Flame is a weaker version of Ignition for Cyrus. Both deal the same fire damage at range, but Ignition's dice grow to d6s when it is cast in melee, which is always the case through a Spellstrike, while Produce Flame stays at d4s. That leaves it nearly a third behind Ignition on every Spellstrike with nothing gained in return, so there is no reason to learn it alongside Ignition.""")
 
-n('Ray of Frost', '310000', 'B--', """As a cold cantrip on an attack roll, Ray of Frost deals the same damage as Frostbite, but through a Spellstrike it uses the Strike's roll, so it doubles on a critical hit and does nothing on a miss, where Frostbite's Fortitude save is still rolled. Frostbite is the more useful of the two for Cyrus, because it gives him a way past high AC and already covers cold as a damage type. What Ray of Frost adds is its 120-foot range, the longest of any attack cantrip he can learn, which gives him something to cast at an enemy far out of reach, along with a Speed penalty on a critical hit.""")
+n('Ray of Frost', '310000', 'B--', """As a cold cantrip on an attack roll, Ray of Frost deals the same damage as Frostbite, but through a Spellstrike it uses the Strike's roll, so it is as accurate as his weapon and doubles on a critical hit, while doing nothing on a miss, where Frostbite's Fortitude save is still rolled. The two therefore suit different enemies, with Ray of Frost being the better choice against a target he can hit reliably and Frostbite against one whose AC is the obstacle. Its 120-foot range is also the longest of any attack cantrip he can learn, which gives him something to cast at an enemy far out of reach, and a critical hit reduces the target's Speed for a round.""")
+
+n('Telekinetic Hand', '000003', 'B--', """Telekinetic Hand moves a small object from a safe distance, such as a key on a hook, a lever or a suspicious box, and it can lift the object in any direction, which a pole or a careful ally cannot always do. It has no use in a fight, but it is useful often enough during exploration and infiltration to be worth a cantrip slot on a day spent outside combat.""")
