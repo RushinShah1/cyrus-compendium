@@ -616,7 +616,9 @@ _SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
          'Scorching Ray', 'Spider Climb',
          'Nondetection', 'Vampiric Touch', 'Blink', 'Dimension Door', 'Dimensional Anchor', 'Freedom of Movement',
          'Gaseous Form', 'Globe of Invulnerability', 'Hallucinatory Terrain',
-         'Stoneskin', 'Cloudkill', 'Crushing Despair', 'Passwall', 'Prying Eye', 'Tongues']
+         'Stoneskin', 'Cloudkill', 'Crushing Despair', 'Passwall', 'Prying Eye', 'Tongues',
+         'Feeblemind', 'Dimensional Lock', 'Magnificent Mansion', 'Plane Shift', 'Tempest of Shades', 'Discern Location',
+         'Horrid Wilting']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
@@ -643,6 +645,11 @@ _MENTION = {
  },
  6: {
   'Baleful Polymorph': ('B', "Works as Cursed Metamorphosis does, but without the curse trait, so effects that remove curses don't end it."),
+  'Flesh to Stone': ('B', 'Works as Petrify does, but only on a creature made of flesh, where Petrify also affects plants and other creatures of organic material.'),
+  'True Seeing': ('C', 'Sees through illusions and transmutations within 60 feet for 10 minutes; Truesight does the same for illusions and changes of shape, and states plainly which remaster effects it covers.'),
+ },
+ 7: {
+  'Force Cage': ('B', "Works as Lifewood Cage does, but its bars of force can't be counteracted by magic of its rank or lower and have no weakness to void damage, while any casting of disintegrate destroys them."),
  },
 
 }
