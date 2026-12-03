@@ -612,9 +612,22 @@ _CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce
          'Flaming Sphere', 'Glitterdust']
 _SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
          'Color Spray', 'Feather Fall', 'Longstrider', 'Mage Armor', 'Magic Missile', 'Magic Weapon',
-         'Unseen Servant', 'Comprehend Language', 'Endure Elements', 'False Life', 'Gentle Repose', 'Hideous Laughter',
-         'Continual Flame', 'Magic Mouth']
+         'Unseen Servant', 'Comprehend Language', 'Endure Elements', 'False Life', 'Gentle Repose', 'Hideous Laughter']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
     CG.pop(_n, None)
+
+# legacy printings that differ only slightly from their remaster version: a list entry, no card
+_MENTION = {
+ 2: {
+  'Continual Flame': ('D', 'Puts a permanent torch-strength light on any object for 6 gp of ruby dust; Everlight does the same on a gemstone that is not used up.'),
+  'Magic Mouth': ('C', "Leaves a spoken message of up to 25 words that plays on a trigger; Embed Message does the same with a choice of language and voice, though Magic Mouth can also be placed on a creature that isn't willing."),
+ },
+}
+for _r, _d in _MENTION.items():
+    for _n, (_g, _why) in _d.items():
+        for _dd in C.values():
+            _dd.pop(_n, None)
+        C.setdefault(_r, {})[_n] = _why
+        CG[_n] = _g
