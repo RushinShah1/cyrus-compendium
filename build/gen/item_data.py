@@ -1165,3 +1165,25 @@ spell's trigger never comes, the slot is spent for nothing.""".strip().split('\n
     custom={'name': 'Hexweave Hauberk', 'url': '#items', 'source': 'homebrew', 'level': 'Item 9+', 'action': None, 'action_text': '',
             'traits': [('Homebrew', '#items'), ('Rare', 'https://2e.aonprd.com/Traits.aspx?ID=683'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
             'fields': [('Usage', 'worn armor'), ('Bulk', '2')], 'traditions': [], 'book': 'Homebrew item', 'body': _HX_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
+
+
+# ───────── Ilyrra's Grimoire (homebrew grimoire, 3 December) ─────────
+_IG_BODY = (
+    "<p>This Netherese spellbook is bound in dark leather worn smooth at the edges, and every page is written in Ilyrra's fine, precise script. When a new spell is written into it, her writing appears alongside, correcting a mistake or suggesting a better formula.</p>"
+    "<p>The grimoire has unlimited pages and no limit to the number of spells it can hold. You gain a +1 item bonus to checks to Learn a Spell when you transcribe the spell into the grimoire. If you use the grimoire during your daily preparations and are capable of preparing spells of the appropriate rank, you can prepare one additional 1st-rank spell.</p>"
+    f"<p><strong>Activate—Unwind the Page</strong> {_FREE} (concentrate); <strong>Frequency</strong> once per day; <strong>Trigger</strong> You Cast a Spell prepared from the grimoire, and its spell attack roll misses, every creature that attempts a save against it critically succeeds, or it is counteracted as you cast it; <strong>Effect</strong> The grimoire's pages turn back to the moment before the casting, and the spell is no longer expended.</p>"
+    + _vt([("Ilyrra's Grimoire", 7, '350 gp', '<span class="muted">Base version</span>'),
+           ("Ilyrra's Grimoire (Greater)", 11, '1,200 gp', 'The item bonus is +2, and the additional spell is 3rd rank.'),
+           ("Ilyrra's Grimoire (Major)", 15, '5,500 gp', 'The item bonus is +2, and the additional spell is 5th rank.'),
+           ("Ilyrra's Grimoire (True)", 19, '32,000 gp', 'The item bonus is +3, and the additional spell is 7th rank.')]))
+
+I["Ilyrra's Grimoire"] = dict(r='200052', g='S', cat='Held item', slot='Grimoire', plan=None, band='Homebrew item', ev=' '.join("""
+Ilyrra's Grimoire is an endless grimoire with one added ability, so it brings the extra prepared spell each day that
+makes the endless grimoire one of Cyrus's core items, and it upgrades along the same path. Once a day, when a spell
+prepared from it achieves nothing, because its attack misses, every creature critically succeeds at its save or it is
+counteracted as it is cast, the spell is no longer expended and can be cast again later. That protects the top-rank
+spells he puts into his most important Spellstrikes, which are the ones a miss costs most. It works once a day, and it
+turns his worst outcome into a lost turn rather than a lost slot.""".split()),
+    custom={'name': "Ilyrra's Grimoire", 'url': '#items', 'source': 'homebrew', 'level': 'Item 7+', 'action': None, 'action_text': '',
+            'traits': [('Homebrew', '#items'), ('Unique', 'https://2e.aonprd.com/Traits.aspx?Name=Unique'), ('Grimoire', 'https://2e.aonprd.com/Traits.aspx?Name=Grimoire'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
+            'fields': [('Usage', 'held in 1 hand'), ('Bulk', 'L')], 'traditions': [], 'book': 'Homebrew item', 'body': _IG_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
