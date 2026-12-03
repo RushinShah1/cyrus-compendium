@@ -609,10 +609,11 @@ for _r, _l in _LEGACY.items():
 # legacy printings reviewed with Rushin: promoted to full cards, or left out because the remaster version is identical
 _CARD = ['Acid Splash', 'Chill Touch', 'Dancing Lights', 'Ghost Sound', 'Produce Flame', 'Ray of Frost',
          'Floating Disk', 'Ray of Enfeeblement', 'Disguise Magic', 'Magic Aura',
-         'Flaming Sphere', 'Glitterdust']
+         'Flaming Sphere', 'Glitterdust', 'Phantom Steed', 'Touch of Idiocy', 'Glyph of Warding', 'Invisibility Sphere']
 _SAME = ['Mage Hand', 'Tanglefoot', 'Animate Dead', 'Burning Hands',
          'Color Spray', 'Feather Fall', 'Longstrider', 'Mage Armor', 'Magic Missile', 'Magic Weapon',
-         'Unseen Servant', 'Comprehend Language', 'Endure Elements', 'False Life', 'Gentle Repose', 'Hideous Laughter']
+         'Unseen Servant', 'Comprehend Language', 'Endure Elements', 'False Life', 'Gentle Repose', 'Hideous Laughter',
+         'Scorching Ray', 'Spider Climb']
 for _n in _CARD + _SAME:
     for _d in C.values():
         _d.pop(_n, None)
@@ -623,7 +624,15 @@ _MENTION = {
  2: {
   'Continual Flame': ('D', 'Puts a permanent torch-strength light on any object for 6 gp of ruby dust; Everlight does the same on a gemstone that is not used up.'),
   'Magic Mouth': ('C', "Leaves a spoken message of up to 25 words that plays on a trigger; Embed Message does the same with a choice of language and voice, though Magic Mouth can also be placed on a creature that isn't willing."),
+
+  'See Invisibility': ('C', 'Lets him see invisible creatures and objects as concealed for 10 minutes, or 8 hours from rank 5; See the Unseen does the same for creatures and also reveals incorporeal creatures behind surfaces and helps him see through illusions.'),
+  'Spectral Hand': ('D', "Delivers touch spells at range through a hand that crawls along the ground and hurts him when destroyed; Spellstrike already delivers touch spells through Aspera's reach."),
  },
+ 3: {
+  'Hypnotic Pattern': ('B', 'Works as Hypnotize does, but without the subtle trait, so anyone watching can tell he cast it.'),
+  'Meld into Stone': ('D', 'Merges him into stone for 10 minutes; One with Stone does the same and can also turn him into a stone for 8 hours.'),
+ },
+
 }
 for _r, _d in _MENTION.items():
     for _n, (_g, _why) in _d.items():
