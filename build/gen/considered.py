@@ -584,3 +584,24 @@ for _n, _why in [
             _d[_n] = _why
             _hit = True
     assert _hit, _n
+
+# legacy printings whose remaster version has a different name (Archives of Nethys data, 27 November)
+_LEGACY = {
+ 0: [('Chill Touch', 'Void Warp'), ('Dancing Lights', 'Light'), ('Mage Hand', 'Telekinetic Hand'), ('Produce Flame', 'Ignition'), ('Tanglefoot', 'Tangle Vine')],
+ 1: [('Animate Dead', 'Summon Undead'), ('Burning Hands', 'Breathe Fire'), ('Color Spray', 'Dizzying Colors'), ('Feather Fall', 'Gentle Landing'), ('Floating Disk', 'Carryall'), ('Longstrider', 'Tailwind'), ('Mage Armor', 'Mystic Armor'), ('Magic Aura', 'Disguise Magic'), ('Magic Missile', 'Force Barrage'), ('Magic Weapon', 'Runic Weapon'), ('Ray of Enfeeblement', 'Enfeeble'), ('True Strike', 'Sure Strike'), ('Unseen Servant', 'Phantasmal Minion')],
+ 2: [('Comprehend Language', 'Translate'), ('Continual Flame', 'Everlight'), ('Endure Elements', 'Environmental Endurance'), ('False Life', 'False Vitality'), ('Flaming Sphere', 'Floating Flame'), ('Gentle Repose', 'Peaceful Rest'), ('Glitterdust', 'Revealing Light'), ('Hideous Laughter', 'Laughing Fit'), ('Magic Mouth', 'Embed Message'), ('Obscuring Mist', 'Mist'), ('Phantom Steed', 'Marvelous Mount'), ('Scorching Ray', 'Blazing Bolt'), ('See Invisibility', 'See the Unseen'), ('Spectral Hand', 'Ghostly Carrier'), ('Spider Climb', 'Gecko Grip'), ('Touch of Idiocy', 'Stupefy')],
+ 3: [('Glyph of Warding', 'Rune Trap'), ('Hypnotic Pattern', 'Hypnotize'), ('Invisibility Sphere', 'Shared Invisibility'), ('Meld into Stone', 'One with Stone'), ('Nondetection', 'Veil of Privacy'), ('Vampiric Touch', 'Vampiric Feast')],
+ 4: [('Blink', 'Flicker'), ('Dimension Door', 'Translocate'), ('Dimensional Anchor', 'Planar Tether'), ('Freedom of Movement', 'Unfettered Movement'), ('Gaseous Form', 'Vapor Form'), ('Globe of Invulnerability', 'Dispelling Globe'), ('Hallucinatory Terrain', 'Mirage'), ('Private Sanctum', 'Peaceful Bubble'), ('Resilient Sphere', 'Containment'), ('Stoneskin', 'Mountain Resilience'), ('Veil', 'Illusory Disguise')],
+ 5: [('Cloudkill', 'Toxic Cloud'), ('Crushing Despair', 'Wave of Despair'), ('Passwall', 'Magic Passage'), ('Prying Eye', 'Scouting Eye'), ('Shadow Walk', 'Umbral Journey'), ('Tongues', 'Truespeech')],
+ 6: [('Baleful Polymorph', 'Cursed Metamorphosis'), ('Feeblemind', 'Never Mind'), ('Flesh to Stone', 'Petrify'), ('True Seeing', 'Truesight')],
+ 7: [('Dimensional Lock', 'Planar Seal'), ('Force Cage', 'Lifewood Cage'), ('Magnificent Mansion', 'Planar Palace'), ('Plane Shift', 'Interplanar Teleport'), ('Tempest of Shades', 'Incarnate Tempest of Shades')],
+ 8: [('Discern Location', 'Pinpoint'), ('Horrid Wilting', 'Desiccate'), ('Maze', 'Quandary'), ('Mind Blank', 'Hidden Mind'), ('Scintillating Pattern', 'Confusing Colors'), ('Summon Archmage', 'Incarnate Archmage')],
+ 9: [('Meteor Swarm', 'Falling Stars'), ('Shapechange', 'Metamorphosis'), ('Summon Draconic Legion', 'Incarnate Draconic Legion')],
+ 10: [('Time Stop', 'Freeze Time'), ('Wish', 'Manifestation')],
+}
+for _r, _l in _LEGACY.items():
+    for _n, _rm in _l:
+        if _n in CG:
+            continue
+        C.setdefault(_r, {})[_n] = f'Legacy spell replaced by {_rm} in the remaster.'
+        CG[_n] = 'D'
