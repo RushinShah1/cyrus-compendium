@@ -1,6 +1,6 @@
 import kit
 from kit import ic
-DOCS=[('home','Overview','home'),('sheet','Character sheet','sheet'),('spells','Spells, scrolls and wands','spells'),('feats','Feat paths','feats'),('aspera','Aspera','aspera'),
+DOCS=[('home','Overview','home'),('sheet','Character sheet','sheet'),('spells','Spells, scrolls and wands','spells'),('feats','Feat paths','feats'),('aspera','Aspera','aspera'),('relics','Relic sets','relic'),
 ('items','Itemisation','items'),('consumables','Consumables','consumables'),('combat','Combat flow and teamwork','combat'),('atlas','Tactical grid atlas','atlas'),('rules','Core rules','corerules'),('glossary','Rules glossary','glossary')]
 rail=''.join(f'<a class="doc" href="#{k}" data-doc="{k}">{ic(i)}<span>{t}</span></a>' for k,t,i in DOCS)
 html=f'''<!DOCTYPE html>

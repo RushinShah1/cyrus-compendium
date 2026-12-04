@@ -16,7 +16,7 @@ JS = """() => {
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 390, 'height': 844})
-        for name in ['home','spells','feats','aspera','items','consumables','combat','atlas','rules','glossary']:
+        for name in ['home','spells','feats','aspera','relics','items','consumables','combat','atlas','rules','glossary']:
             await pg.goto('http://localhost:8765/#' + name); await pg.wait_for_timeout(1500)
             if name == 'rules':
                 await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
