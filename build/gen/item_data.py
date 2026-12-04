@@ -965,32 +965,6 @@ worth as much as the bonus, but it occupies the armour's talisman place, which t
 200 gold pieces for a single use it is expensive.""")
 
 # ───────── Homebrew items ─────────
-_SG_BODY = (
-    "<p>This silver badge shows the crescent moon of Silverymoon inside a ring of fine warding script. The Spellguard issues it to members who are trained to hold a ward while they fight.</p>"
-    "<p>You gain a +1 item bonus to Arcana checks.</p>"
-    "<p>While you're in Arcane Cascade stance with the <em>shield</em> spell in effect or a shield raised, your circumstance bonus to AC from that spell or shield also applies to your saves against spells and other magical effects.</p>"
-    "<p>Damage you take from a spell or other magical effect while you're in Arcane Cascade can trigger your Shield Block reaction, even if the damage isn't physical. When you block damage from a magical effect in this way, increase the shield's Hardness by an amount equal to the resistance you have from Arcane Cascade.</p>"
-    "<p><strong>Activate—Raise the Ward</strong> <span class=\"pf\" title=\"Reaction\" aria-label=\"Reaction\">r</span> (concentrate) (greater and major only); <strong>Frequency</strong> once per day; "
-    "<strong>Trigger</strong> An enemy you're aware of hits you with a Strike or a spell attack, or you fail a save against an enemy's spell; "
-    "<strong>Requirements</strong> You have the <em>shield</em> spell prepared; <strong>Effect</strong> You immediately cast <em>shield</em>. Its circumstance bonus applies to your defences when determining the outcome of the triggering attack or spell.</p>"
-    "<div class=\"tw\"><table class=\"tbl vt\"><thead><tr><th>Version</th><th class=\"num\">Level</th><th class=\"num\">Price</th><th>Changes</th></tr></thead><tbody>"
-    "<tr><td><b>Spellguard Insignia</b></td><td class=\"num\">8</td><td class=\"num\">450 gp</td><td><span class=\"muted\">Base version</span></td></tr>"
-    "<tr><td><b>Spellguard Insignia (Greater)</b></td><td class=\"num\">12</td><td class=\"num\">2,000 gp</td><td>The item bonus to Arcana is +2, and the insignia gains Raise the Ward.</td></tr>"
-    "<tr><td><b>Spellguard Insignia (Major)</b></td><td class=\"num\">17</td><td class=\"num\">15,000 gp</td><td>The item bonus to Arcana is +3. If the circumstance bonus the insignia applies to your saves against spells and other magical effects is lower than +2, it is +2 instead; your circumstance bonus to AC doesn't change. Raise the Ward has a frequency of once per 10 minutes, and you can use it even if you're unable to cast <em>shield</em> because you used Shield Block with it; if you do, you cast the spell even though you normally couldn't.</td></tr>"
-    "</tbody></table></div>")
-I['Spellguard Insignia'] = dict(r='040001', g='A', cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev=' '.join("""
-Spellguard Insignia lets the Shield cantrip, or a raised shield, protect Cyrus's saves against magic as well as his
-Armour Class while he is in Arcane Cascade, and lets him Shield Block magical damage with extra Hardness. That is the
-main benefit of the Sparkling Targe study, in an item that leaves Laughing Shadow in place. The bonus lasts only while
-Shield is in effect, which costs an action each round, so it is strongest in a fight against spellcasters where the
-action buys protection against several spells. The greater version's reaction casts Shield after an enemy's hit or
-failed save has already been rolled, and the major version's +2 to saves matches what a steel shield gives a Sparkling
-Targe magus.""".split()),
-    custom={'name': 'Spellguard Insignia', 'url': '#items', 'source': 'homebrew', 'level': 'Item 8+', 'action': None, 'action_text': '',
-            'traits': [('Homebrew', '#items'), ('Rare', 'https://2e.aonprd.com/Traits.aspx?ID=683'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
-            'fields': [('Usage', 'worn'), ('Bulk', '—')], 'traditions': [], 'book': 'Homebrew item', 'body': _SG_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
-
-
 def _hb(n, r, g, level, traits, fields, body, ev):
     tr = [('Homebrew', '#items')] + [(t, 'https://2e.aonprd.com/Traits.aspx?Name=' + t) for t in traits]
     I[n] = dict(r=r, g=g, cat='Worn item', slot='Invested', plan=None, band='Homebrew item', ev='\n\n'.join(' '.join(q.split()) for q in ev.strip().split('\n\n')),
@@ -1238,3 +1212,64 @@ and 18.""".strip().split('\n\n')),
             'traits': [('Homebrew', '#items'), ('Unique', 'https://2e.aonprd.com/Traits.aspx?Name=Unique'), ('Apex', 'https://2e.aonprd.com/Traits.aspx?Name=Apex'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
             'fields': [('Built from', '<a href="https://2e.aonprd.com/Equipment.aspx?ID=2529">Sash of Books</a>'), ('Price', '16,000 gp'), ('Usage', 'worn circlet'), ('Bulk', '—')],
             'traditions': [], 'book': 'Homebrew item', 'body': _CS_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
+
+
+
+# ───────── Spellguard insignia pair (homebrew, 4 December; replaces the single Spellguard Insignia) ─────────
+_REACT = '<span class="pf" title="Reaction" aria-label="Reaction">r</span>'
+_SHIELD = '<a href="https://2e.aonprd.com/Spells.aspx?ID=1671"><em>shield</em></a>'
+
+_hb('Spellguard Warding Insignia', '050220', 'S', 'Item 8+', ['Rare', 'Invested', 'Magical'],
+    [('Built from', '<a href="https://2e.aonprd.com/Equipment.aspx?ID=2826">Spellguard Shield</a>'), ('Usage', 'worn'), ('Bulk', '—')],
+    "<p>This silver badge shows the crescent moon of Silverymoon inside a ring of fine warding script. The Spellguard issues it to members trained to hold a ward while they fight.</p>"
+    f"<p>You can cast {_SHIELD} as an arcane innate cantrip.</p>"
+    f"<p><strong>Activate—Weave Bastion</strong> {_ONE} (concentrate); <strong>Frequency</strong> once per hour; <strong>Requirements</strong> You are able to cast <em>shield</em>; <strong>Effect</strong> You cast <em>shield</em>, and the insignia wards it for 1 minute. During that time, while <em>shield</em> is in effect, you gain a +2 circumstance bonus to saving throws against spells and other magical effects. The ward ends if you use Shield Block with the spell.</p>"
+    f"<p><strong>Activate—Shatter the Ward</strong> {_REACT} (greater and major only); <strong>Trigger</strong> While the ward lasts, you roll a success on a saving throw against a spell or other magical effect; <strong>Effect</strong> You get a critical success instead. The ward and your <em>shield</em> spell end, and you can't cast <em>shield</em> again for 10 minutes.</p>"
+    + _vt([('Spellguard Warding Insignia', 8, '475 gp', '<span class="muted">Base version</span>'),
+           ('Spellguard Warding Insignia (Greater)', 13, '2,750 gp', 'While the ward lasts, you can cast <em>shield</em> as a free action at the start of each of your turns. The insignia gains Shatter the Ward.'),
+           ('Spellguard Warding Insignia (Major)', 17, '13,500 gp', 'Weave Bastion can be used once per 10 minutes. A Shield Block that ends the ward has +10 Hardness against damage from a spell or other magical effect. Shatter the Ward can also be used when you critically fail, giving you a failure instead.')]),
+    """
+The Spellguard Warding Insignia gives Cyrus a circumstance bonus to his saves against magic. His armour supplies the
+item bonus and spells such as Heroism supply the status bonus, so this is the one type that adds to both. Against a
+caster of his level, or one two levels higher, the +2 lowers his chance of failing a save by 10 points and cuts the
+damage he can expect from a spell by 10 to 15 per cent. On Will saves from level 9 and Fortitude saves from 15 the cut
+is 20 to 27 per cent, because his class features turn each extra success into a critical success.
+
+It asks far less than the other ways to get this bonus. A Spellguard Shield gives the same +2 but takes a hand, and
+Spell Parry gives +1 for an action every round. The insignia takes one action at the start of the fight and leaves
+both hands on Aspera. From the greater version the Shield renews itself each turn, which adds +1 to his AC for the
+whole fight and returns the action Shield would have cost every round. The innate Shield also frees one of his five
+cantrip preparations.
+
+Shattering the ward gives it a second use. His Will and Fortitude successes already become critical successes, so the
+reaction matters on Reflex saves, where a quarter to a half of his rolls are plain successes that it can turn into
+critical successes, removing the spell's damage entirely. From level 18 a critical success also lets him take the
+enemy's spell with Stolen Spell. The major version can instead turn a critical failure into a failure. Each of these
+ends the ward, as does a Shield Block, so in every fight he chooses between one result now and the bonus for the
+rounds that remain.
+
+Until the major version it works in one fight an hour, which makes it the item for the fight against spellcasters.""")
+
+_hb('Spellguard Safeguarding Insignia', '340030', 'S', 'Item 8+', ['Rare', 'Invested', 'Magical'],
+    [('Built from', '<a href="https://2e.aonprd.com/Equipment.aspx?ID=5182">Backfire Mantle</a>'), ('Usage', 'worn'), ('Bulk', '—')],
+    "<p>This silver badge shows the crescent moon of Silverymoon inside a ring of fine warding script. The Spellguard issues it to battle-mages who fight in the front rank, where their spells must fall among their own side.</p>"
+    f"<p><strong>Activate—Part the Spell</strong> {_FREE}; <strong>Frequency</strong> once per 10 minutes; <strong>Trigger</strong> You Cast a Spell that has an area; <strong>Effect</strong> Choose yourself and one ally. Each of you treats the result of the first saving throw you attempt against that spell as one degree of success better.</p>"
+    + _vt([('Spellguard Safeguarding Insignia', 8, '475 gp', '<span class="muted">Base version</span>'),
+           ('Spellguard Safeguarding Insignia (Greater)', 13, '2,750 gp', 'You choose yourself and two allies, and the frequency is once per round.'),
+           ('Spellguard Safeguarding Insignia (Major)', 17, '13,500 gp', 'You choose yourself and any number of allies, and the frequency is once per round. Each creature you choose also gains resistance to that spell\'s damage equal to twice the spell\'s rank.')]),
+    """
+The Spellguard Safeguarding Insignia changes where Cyrus can place an area spell. Through Expansive Spellstrike a
+burst is centred beside his target, and with Aspera's reach any burst of 15 feet or more includes his own square,
+along with the allies fighting next to him. Without the insignia he has to choose between catching more enemies and
+sparing his own side.
+
+Treating a save as one degree better is far stronger than a bonus. It cuts the damage he or an ally can expect from
+his own spell by about 60 per cent, where the +2 of a Greater Backfire Mantle cuts it by 10 to 16 per cent and covers
+only its wearer. Some damage still gets through, so catching an ally remains a decision, but the cost falls far
+enough that the best placement against the enemies is usually the right one. Each extra enemy that placement takes in
+adds a full set of the spell's damage to his turn. It applies to any save, so an area spell that imposes a condition
+is made safer in the same way.
+
+It costs him no action and no reaction. The base version covers one ally once a fight, and from the greater version
+it applies to every area spell he casts. The major version adds resistance of twice the spell's rank, which removes
+about half of the damage that still gets through.""")
