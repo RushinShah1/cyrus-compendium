@@ -1199,16 +1199,41 @@ _CS_BODY = (
     f"<p><strong>Activate</strong> {_TWO} (concentrate); <strong>Frequency</strong> once per day; <strong>Effect</strong> You gain the effects of <a href=\"https://2e.aonprd.com/Spells.aspx?ID=1537\"><em>foresight</em></a>.</p>")
 
 I['Circlet of the Source'] = dict(r='350465', g='S', cat='Worn item', slot='Invested, apex', plan=None, band='Homebrew item', ev='\n\n'.join(' '.join(q.split()) for q in """
-The Circlet of the Source is Cyrus's apex item, and in contention for the strongest item he carries. One action on
-his first turn rolls twice to Recall Knowledge about a strong enemy. Whatever the result, it gives him +1 to hit that
-enemy and +1 to AC and saves against it for a minute, or +2 on a critical success, which legendary Arcana makes likely.
-The same check tells him which save to aim his spells at. Once a day it gives him Foresight, a rank-9 effect, without
-spending a slot, and the Intelligence boost raises his spell DC.
+The Circlet of the Source is Cyrus's apex item, and in contention for the strongest item he carries.
 
-Recognize Spell and Quick Recognition let him identify any spell cast within sight as a free action once a round,
-automatically for every common spell once his Arcana is legendary. That tells him, before the spell lands, whether to
-answer it with the stored spell in the Hexweave Hauberk. The circlet takes the headwear slot, which leaves his garment
-slot free.""".strip().split('\n\n')),
+Its value lies in the type of bonus it gives. By level 17 his attack rolls, AC and saves already carry the best item
+bonuses available, and status bonuses come from spells such as Heroism. A circumstance bonus adds to all of these, and
+it is the hardest type to get. On an attack roll it normally costs an ally an action and a reaction to Aid. On AC it
+costs him an action for Shield every round. On saves almost nothing provides one. The circlet gives all three against
+one enemy for a minute, for a single action. It does so whether or not the check succeeds, so the +1 is certain against
+the unique enemies whose checks are hardest.
+
+That bonus is worth more to Cyrus than to most characters. A Spellstrike puts a Strike and a spell on one attack roll,
+so each +1 turns a miss into a hit, or a hit into a critical hit, for both at once. On defence, the bonus to AC does
+Shield's work against that enemy for the whole fight, which returns the action Shield would cost each round to
+recharging Spellstrike or moving, and it extends to his saves against everything that enemy does.
+
+The check is worth nearly as much as the bonus. A success can tell him the creature's weakest save, and a typical
+creature's low save is about 6 below its high one, which is more than every bonus he can stack. With Expansive
+Spellstrike he can aim a spell at that save in the same turn. Because a critical failure counts as a failure, any
+unsuccessful check can only ever leave him with no information, rather than false information, which in turn
+synergises with Kreighton's Cognitive Crossover. When a Recall Knowledge check uses one of that feat's two skills and
+results in not gaining any information, he can reattempt it with the other as a reaction, for a second chance at both
+the information and the +2. A critical success happens about two times in three against a common creature of his
+level and about half the time against one two levels higher, but rarely against a unique enemy. His legendary Arcana,
+master Society and Unified Theory already serve this check, and the circlet turns that investment into attack and
+defence.
+
+Foresight is a rank-9 spell, and he has one rank-9 slot at 17 and two from 18. The circlet casts it once a day without
+using either, which otherwise takes a rank-9 wand, a level-19 item costing 40,000 gp. Its initiative bonus adds to
+Incredible Initiative, it stops flanking from making him off-guard when he teleports in among enemies, and its reaction
+gives him a defence in rounds when no enemy provokes a Reactive Strike.
+
+Recognize Spell and Quick Recognition are two skill feats his plan has no room for, and the first is of little use
+alone because it takes his reaction. Together, and with Unified Theory, they let him identify every common spell of
+any tradition as it is cast, free, once a round. He therefore knows what he is saving against before deciding whether
+to spend Foresight's reaction on it. The Intelligence increase brings his spell DC level with a full caster's at 17
+and 18.""".strip().split('\n\n')),
     custom={'name': 'Circlet of the Source', 'url': '#items', 'source': 'homebrew', 'level': 'Item 17', 'action': None, 'action_text': '',
             'traits': [('Homebrew', '#items'), ('Unique', 'https://2e.aonprd.com/Traits.aspx?Name=Unique'), ('Apex', 'https://2e.aonprd.com/Traits.aspx?Name=Apex'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
             'fields': [('Built from', '<a href="https://2e.aonprd.com/Equipment.aspx?ID=2529">Sash of Books</a>'), ('Price', '16,000 gp'), ('Usage', 'worn circlet'), ('Bulk', '—')],
