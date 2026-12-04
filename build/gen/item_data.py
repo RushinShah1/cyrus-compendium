@@ -996,7 +996,7 @@ patch remains the faster choice for the one potion he expects to need.""")
 _hb("Smudge's Ink Bottle", '000323', 'A', 'Item 4+', ['Unique', 'Invested', 'Magical'], [('Usage', 'worn on a belt'), ('Bulk', '—')],
     "<p>This squat octagonal ink bottle hangs from a belt, stoppered with a brass cap etched with its owner's sigil. Inside lives Smudge, a mouse-sized drakeling of animated, enchanted ink with smooth, glassy skin and fins like quill tips, whose colour shifts with its mood.</p>"
     "<p>While the bottle is invested, Smudge is your familiar, following the normal rules for familiars. During your daily preparations, you choose two familiar or master abilities for it.</p>"
-    f"<p><strong>Activate—Return to the Bottle</strong> {_ONE} (concentrate); <strong>Effect</strong> Smudge, if it's within 30 feet of you, flows back into the bottle. While inside, it can't act and can't be targeted or harmed.</p>"
+    f"<p><strong>Activate—Return to the Bottle</strong> {_ONE} (concentrate); <strong>Effect</strong> Smudge, if it's within 30 feet of you, flows back into the bottle. While inside, it can't act and can't be targeted or harmed, and you gain no benefit from its master abilities. A spell slot or cantrip granted by a master ability stays prepared, but you can't cast it while Smudge is inside.</p>"
     f"<p><strong>Activate—Unstopper</strong> {_ONE} (concentrate); <strong>Effect</strong> The cap lifts on its own and Smudge flows out into an unoccupied space adjacent to you.</p>"
     "<p>While Smudge is in the bottle or riding with you, it can move with you and doesn't count as a creature you bring with you when you teleport.</p>"
     "<p>If Smudge is reduced to 0 Hit Points, it collapses into a pool of shimmering ink. The ink flows back into the bottle on its own if the bottle is within 30 feet; otherwise you can collect it into the bottle with an Interact action while adjacent to it. Smudge then reforms inside the bottle and can't come out until 24 hours have passed. If the bottle is destroyed, Smudge remains a pool of ink that can be gathered into any container, but it can't reform or come out until the bottle is repaired or replaced, and then it reforms inside the bottle.</p>"
@@ -1145,7 +1145,7 @@ spell's trigger never comes, the slot is spent for nothing.""".strip().split('\n
 _IG_BODY = (
     "<p>This Netherese spellbook is bound in dark leather worn smooth at the edges, and every page is written in Ilyrra's fine, precise script. When a new spell is written into it, her writing appears alongside, correcting a mistake or suggesting a better formula.</p>"
     "<p>The grimoire has unlimited pages and no limit to the number of spells it can hold. You gain a +1 item bonus to checks to Learn a Spell when you transcribe the spell into the grimoire. If you use the grimoire during your daily preparations and are capable of preparing spells of the appropriate rank, you can prepare one additional 1st-rank spell.</p>"
-    f"<p><strong>Activate—Unwind the Page</strong> {_FREE} (concentrate); <strong>Frequency</strong> once per day; <strong>Trigger</strong> You Cast a Spell prepared from the grimoire, and its spell attack roll misses, every creature that attempts a save against it critically succeeds, or it is counteracted as you cast it; <strong>Effect</strong> The grimoire's pages turn back to the moment before the casting, and the spell is no longer expended.</p>"
+    f"<p><strong>Activate—Unwind the Page</strong> {_FREE} (concentrate); <strong>Frequency</strong> once per day; <strong>Trigger</strong> You Cast a Spell prepared from the grimoire, and its spell attack roll misses, every creature that attempts a save against it critically succeeds, it is disrupted by a critical failure on your Spellstrike, or it is counteracted as you cast it; <strong>Effect</strong> The grimoire's pages turn back to the moment before the casting, and the spell is no longer expended.</p>"
     + _vt([("Ilyrra's Grimoire", 7, '350 gp', '<span class="muted">Base version</span>'),
            ("Ilyrra's Grimoire (Greater)", 11, '1,200 gp', 'The item bonus is +2, and the additional spell is 3rd rank.'),
            ("Ilyrra's Grimoire (Major)", 15, '5,500 gp', 'The item bonus is +2, and the additional spell is 5th rank.'),
@@ -1154,8 +1154,8 @@ _IG_BODY = (
 I["Ilyrra's Grimoire"] = dict(r='200052', g='S', cat='Held item', slot='Grimoire', plan=None, band='Homebrew item', ev=' '.join("""
 Ilyrra's Grimoire is an endless grimoire with one added ability, so it brings the extra prepared spell each day that
 makes the endless grimoire one of Cyrus's core items, and it upgrades along the same path. Once a day, when a spell
-prepared from it achieves nothing, because its attack misses, every creature critically succeeds at its save or it is
-counteracted as it is cast, the spell is no longer expended and can be cast again later. That protects the top-rank
+prepared from it achieves nothing, because its attack misses, every creature critically succeeds at its save, a
+critical failure on a Spellstrike disrupts it or it is counteracted as it is cast, the spell is no longer expended and can be cast again later. That protects the top-rank
 spells he puts into his most important Spellstrikes, which are the ones a miss costs most. It works once a day, and it
 turns his worst outcome into a lost turn rather than a lost slot.""".split()),
     custom={'name': "Ilyrra's Grimoire", 'url': '#items', 'source': 'homebrew', 'level': 'Item 7+', 'action': None, 'action_text': '',

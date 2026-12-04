@@ -31,9 +31,9 @@ def cyrus():
     features = table(['Pieces', 'Collective feature'], [
         ['1', "<b>Shadow Synthesis.</b> Aspera benefits from Laughing Shadow's off-guard damage boost while held in both hands, as if its wielder had a hand free."],
         ['2', '<b>Second familiar ability.</b> Smudge gains one additional familiar or master ability each day.'],
-        ['3', "<b>Ilyrra's aid.</b> While Ilyrra has a good impression of her bearer, she gains one action and one reaction each turn. She can use them only to Aid him on a Recall Knowledge check, with a skill she is trained in or a Lore she knows, or on an attack roll. After she Aids, she can't do so again for 1 hour."],
+        ['3', "<b>Ilyrra's aid.</b> While Ilyrra has a good impression of her bearer, she gains one action and one reaction each turn. She can use them only to Aid him on a Recall Knowledge check, with a skill she is trained in or a Lore she knows, or on an attack roll. To Aid an attack roll, she attempts an Arcana check against DC 15. After she Aids, she can't do so again for 1 hour."],
         ['4', '<b>Doubled sands.</b> Sands of the Hourglass targets two creatures.'],
-        ['5', '<b>Quick Start.</b> When you roll initiative, you become quickened until the end of your first turn.'],
+        ['5', '<b>Quick Start.</b> When you roll initiative, you become quickened until the end of your first turn. You can use the extra action for any single action.'],
         ['6', "<b>Unrestricted Quickening.</b> You can use the extra action from the quickened condition for any action, or as part of any activity, regardless of the restrictions of the effect that made you quickened."],
     ], num=(0,))
     bastion = custom_gift_card('Mental Bastion', 'Grand gift, 17+, modified', 'Mind', ['Mental'], None,
@@ -49,7 +49,7 @@ def cyrus():
         ('Manner', 'Haughty, ambitious, curious and inquisitive'),
     ])
     return f'''<h2>Panoply of the Broken Weave</h2>
-<div class="prose"><p>Cyrus's set has three aspects: Time as its primary aspect, Mind as its secondary and Intelligent as its tertiary. It works as a single relic that begins with Aspera. This is a separate design from the plan for Aspera on the <a href="#aspera">Aspera page</a>, which is the relic as it stands in the game.</p>
+<div class="prose"><p>Cyrus's set has three aspects: Time as its primary aspect, Mind as its secondary and Intelligent as its tertiary. It works as a single relic that begins with Aspera. This is a separate design from the plan for Aspera on the <a href="#aspera">Aspera page</a>, which is the relic as it stands in the game. The set does include Aspera's growth into a staff, as set out under the fused stave on that page, and Cyrus pays the cost of each stage himself.</p>
 <p>Each piece must be worn or carried, and invested if it has the invested trait. The two Spellguard insignia count together as the fifth piece, and both must be invested for it to count.</p></div>
 <h3>Pieces</h3>
 {pieces}
