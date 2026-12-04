@@ -1187,3 +1187,29 @@ turns his worst outcome into a lost turn rather than a lost slot.""".split()),
     custom={'name': "Ilyrra's Grimoire", 'url': '#items', 'source': 'homebrew', 'level': 'Item 7+', 'action': None, 'action_text': '',
             'traits': [('Homebrew', '#items'), ('Unique', 'https://2e.aonprd.com/Traits.aspx?Name=Unique'), ('Grimoire', 'https://2e.aonprd.com/Traits.aspx?Name=Grimoire'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
             'fields': [('Usage', 'held in 1 hand'), ('Bulk', 'L')], 'traditions': [], 'book': 'Homebrew item', 'body': _IG_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
+
+
+# ───────── Circlet of the Source (homebrew apex circlet, 4 December) ─────────
+_ONE = '<span class="pf" title="One action" aria-label="One action">1</span>'
+_TWO = '<span class="pf" title="Two actions" aria-label="Two actions">2</span>'
+_CS_BODY = (
+    "<p>A thin band of silver holds a sliver of pale crystal at the brow, cut from the mythallar of Sakkors. Of all Netheril's mythallars, only this one had a mind of its own, which called itself the Source. When it died over Ordulin in 1484 DR, it spent the last of its power against Shar's hold on the city, and a single shard survived the fall. A faint light still moves beneath its surface.</p>"
+    "<p>While you wear the circlet, you gain a +3 item bonus to Society checks, and you gain the <a href=\"https://2e.aonprd.com/Feats.aspx?ID=5205\">Recognize Spell</a> and <a href=\"https://2e.aonprd.com/Feats.aspx?ID=5197\">Quick Recognition</a> skill feats. When you invest the circlet, you either increase your Intelligence modifier by 1 or increase it to +4, whichever would give you a higher value.</p>"
+    f"<p><strong>Activate</strong> {_ONE} (concentrate); <strong>Frequency</strong> once per minute; <strong>Effect</strong> You focus on a creature you can see and attempt a check to Recall Knowledge about it, rolling twice and taking the higher result. If you roll a critical failure, you get a failure instead. Regardless of the result, you gain a +1 circumstance bonus to attack rolls against the creature and to your AC and saving throws against its attacks and effects for 1 minute, or +2 if you critically succeeded.</p>"
+    f"<p><strong>Activate</strong> {_TWO} (concentrate); <strong>Frequency</strong> once per day; <strong>Effect</strong> You gain the effects of <a href=\"https://2e.aonprd.com/Spells.aspx?ID=1537\"><em>foresight</em></a>.</p>")
+
+I['Circlet of the Source'] = dict(r='350465', g='S', cat='Worn item', slot='Invested, apex', plan=None, band='Homebrew item', ev='\n\n'.join(' '.join(q.split()) for q in """
+The Circlet of the Source is Cyrus's apex item, and in contention for the strongest item he carries. One action on
+his first turn rolls twice to Recall Knowledge about a strong enemy. Whatever the result, it gives him +1 to hit that
+enemy and +1 to AC and saves against it for a minute, or +2 on a critical success, which legendary Arcana makes likely.
+The same check tells him which save to aim his spells at. Once a day it gives him Foresight, a rank-9 effect, without
+spending a slot, and the Intelligence boost raises his spell DC.
+
+Recognize Spell and Quick Recognition let him identify any spell cast within sight as a free action once a round,
+automatically for every common spell once his Arcana is legendary. That tells him, before the spell lands, whether to
+answer it with the stored spell in the Hexweave Hauberk. The circlet takes the headwear slot, which leaves his garment
+slot free.""".strip().split('\n\n')),
+    custom={'name': 'Circlet of the Source', 'url': '#items', 'source': 'homebrew', 'level': 'Item 17', 'action': None, 'action_text': '',
+            'traits': [('Homebrew', '#items'), ('Unique', 'https://2e.aonprd.com/Traits.aspx?Name=Unique'), ('Apex', 'https://2e.aonprd.com/Traits.aspx?Name=Apex'), ('Invested', 'https://2e.aonprd.com/Traits.aspx?ID=637'), ('Magical', 'https://2e.aonprd.com/Traits.aspx?ID=644')],
+            'fields': [('Built from', '<a href="https://2e.aonprd.com/Equipment.aspx?ID=2529">Sash of Books</a>'), ('Price', '16,000 gp'), ('Usage', 'worn circlet'), ('Bulk', '—')],
+            'traditions': [], 'book': 'Homebrew item', 'body': _CS_BODY, 'heightened': '', 'remaster': True, 'kind': 'item'})
