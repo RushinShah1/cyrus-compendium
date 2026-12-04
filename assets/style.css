@@ -978,3 +978,4 @@ details.cs-fx[open]>summary{border-bottom:1px solid var(--line)}
 .pill.neg{border-color:var(--damage)}
 
 .ev p+p{margin-top:.65em}
+.tabs{display:flex;gap:6px;margin:18px 0 10px;padding-bottom:4px}.tabs .chip{flex:none}.tabpane[hidden]{display:none}

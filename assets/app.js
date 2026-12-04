@@ -1,5 +1,5 @@
 {
-const DOCS = ['home','sheet','spells','feats','aspera','items','consumables','combat','atlas','rules','glossary'];
+const DOCS = ['home','sheet','spells','feats','aspera','relics','items','consumables','combat','atlas','rules','glossary'];
 const main = document.getElementById('main');
 const cache = {};
 let current = null;
@@ -614,4 +614,13 @@ function initCatalog(){
   sync(); apply();
   initSort(main.querySelector('.sortbar'), cards, groups, apply);
 }
+
+// ───────── tab sets (relic sets page) ─────────
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-tab]');
+  if (!b) return;
+  const set = b.closest('.tabset');
+  set.querySelectorAll('button[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  set.querySelectorAll('.tabpane').forEach(p => { p.hidden = p.id !== b.dataset.tab; });
+});
 }
